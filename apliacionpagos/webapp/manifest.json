@@ -1,0 +1,119 @@
+{
+  "_version": "1.73.1",
+  "sap.app": {
+    "id": "com.alen.fi.aplicacionpagos.apliacionpagos",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.26.0",
+      "toolsId": "1f03681c-61ac-49af-bff4-42edf2c021fa"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZFI_I_APL_PAGOS_V2_O2/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.149.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.alen.fi.aplicacionpagos.apliacionpagos.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ],
+      "js": [
+                {
+                    "uri": "libs/xlsx.full.min.js"
+                }
+            ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.alen.fi.aplicacionpagos.apliacionpagos.view",
+        "async": true,
+        "viewPath": "com.alen.fi.aplicacionpagos.apliacionpagos.view"
+      },
+      "routes": [
+        {
+          "name": "RouteInitialView",
+          "pattern": ":?query:",
+          "target": [
+            "TargetInitialView"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetInitialView": {
+          "id": "InitialView",
+          "name": "InitialView"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.alen.fi.aplicacionpagos.apliacionpagos.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

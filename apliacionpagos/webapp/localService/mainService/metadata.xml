@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ODM',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.ODM.v1" Alias="SAP__ODM"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="cds_zfi_i_apl_pagos" xml:lang="es" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="ProcessPaymentsType" sap:label="CDS Projection for ZFID_O_APL_PAGOS" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="id"/>
+                </Key>
+                <Property Name="id" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Sociedad"/>
+            </EntityType>
+            <ComplexType Name="ZFID_I_APL_PAGOS_RES">
+                <Property Name="ALLOC_NMBR" Type="Edm.String" MaxLength="18" sap:label="Asignación" sap:quickinfo="Número de asignación"/>
+                <Property Name="AMT_DOCCUR" Type="Edm.String" MaxLength="10"/>
+                <Property Name="COMP_CODE" Type="Edm.String" MaxLength="4" sap:label="Sociedad"/>
+                <Property Name="CURRENCY" Type="Edm.String" MaxLength="5" sap:label="Moneda" sap:quickinfo="Clave de moneda" sap:semantics="currency-code"/>
+                <Property Name="CURRENCY_ISO" Type="Edm.String" MaxLength="10"/>
+                <Property Name="CUSTOMER" Type="Edm.String" MaxLength="10"/>
+                <Property Name="DOC_DATE" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Fecha de documento" sap:quickinfo="Fecha de documento en documento"/>
+                <Property Name="DOC_TYPE" Type="Edm.String" MaxLength="2" sap:label="Clase de documento"/>
+                <Property Name="FISC_YEAR" Type="Edm.String" MaxLength="4" sap:label="Ejercicio"/>
+                <Property Name="GL_ACCOUNT" Type="Edm.String" MaxLength="10" sap:label="Cuenta de mayor" sap:quickinfo="Cuenta de mayor de la contabilidad principal"/>
+                <Property Name="HEADER_TXT" Type="Edm.String" MaxLength="25" sap:label="Texto cab.documento" sap:quickinfo="Texto de cabecera de documento"/>
+                <Property Name="HOUSEBANKACCTID" Type="Edm.String" MaxLength="5" sap:label="ID de cuenta" sap:quickinfo="Clave breve para un banco/cuenta"/>
+                <Property Name="HOUSEBANKID" Type="Edm.String" MaxLength="5" sap:label="Banco propio" sap:quickinfo="Clave breve para banco propio"/>
+                <Property Name="ITEMNO_ACC" Type="Edm.String" MaxLength="10" sap:label="Posición" sap:quickinfo="Número de posición del documento FI"/>
+                <Property Name="ITEMNO_ACCCUR" Type="Edm.String" MaxLength="10" sap:label="Posición" sap:quickinfo="Número de posición del documento FI"/>
+                <Property Name="ITEM_TEXT" Type="Edm.String" MaxLength="50" sap:label="Texto" sap:quickinfo="Texto posición"/>
+                <Property Name="message" Type="Edm.String"/>
+                <Property Name="PROFIT_CTR" Type="Edm.String" MaxLength="10" sap:label="Centro de beneficio"/>
+                <Property Name="PSTNG_DATE" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Fe.contabilización" sap:quickinfo="Fecha de contabilización en el documento"/>
+                <Property Name="REF_DOC" Type="Edm.String" MaxLength="10"/>
+                <Property Name="REF_DOC_NO" Type="Edm.String" MaxLength="16" sap:label="Referencia" sap:quickinfo="Número de documento de referencia"/>
+                <Property Name="TAX_CODE" Type="Edm.String" MaxLength="2" sap:label="Indicador impuestos" sap:quickinfo="Indicador IVA"/>
+            </ComplexType>
+            <EntityContainer Name="cds_zfi_i_apl_pagos_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="ProcessPayments" EntityType="cds_zfi_i_apl_pagos.ProcessPaymentsType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <FunctionImport Name="Process" ReturnType="Collection(cds_zfi_i_apl_pagos.ZFID_I_APL_PAGOS_RES)" m:HttpMethod="POST">
+                    <Parameter Name="COMP_CODE" Type="Edm.String" Mode="In" MaxLength="4" Nullable="true" sap:label="Sociedad" sap:quickinfo="Sociedad"/>
+                    <Parameter Name="DOC_TYPE" Type="Edm.String" Mode="In" MaxLength="2" Nullable="true" sap:label="Clase de documento" sap:quickinfo="Clase de documento"/>
+                    <Parameter Name="DOC_DATE" Type="Edm.DateTime" Mode="In" Precision="0" Nullable="true" sap:label="Fecha de documento" sap:quickinfo="Fecha de documento en documento" sap:display-format="Date"/>
+                    <Parameter Name="PSTNG_DATE" Type="Edm.DateTime" Mode="In" Precision="0" Nullable="true" sap:label="Fe.contabilización" sap:quickinfo="Fecha de contabilización en el documento" sap:display-format="Date"/>
+                    <Parameter Name="REF_DOC_NO" Type="Edm.String" Mode="In" MaxLength="16" Nullable="true" sap:label="Referencia" sap:quickinfo="Número de documento de referencia"/>
+                    <Parameter Name="FISC_YEAR" Type="Edm.String" Mode="In" MaxLength="4" Nullable="true" sap:label="Ejercicio" sap:quickinfo="Ejercicio"/>
+                    <Parameter Name="HEADER_TXT" Type="Edm.String" Mode="In" MaxLength="25" Nullable="true" sap:label="Texto cab.documento" sap:quickinfo="Texto de cabecera de documento"/>
+                    <Parameter Name="ITEMNO_ACC" Type="Edm.String" Mode="In" MaxLength="10" Nullable="true" sap:label="Posición" sap:quickinfo="Número de posición del documento FI"/>
+                    <Parameter Name="GL_ACCOUNT" Type="Edm.String" Mode="In" MaxLength="10" Nullable="true" sap:label="Cuenta de mayor" sap:quickinfo="Cuenta de mayor de la contabilidad principal"/>
+                    <Parameter Name="TAX_CODE" Type="Edm.String" Mode="In" MaxLength="2" Nullable="true" sap:label="Indicador impuestos" sap:quickinfo="Indicador IVA"/>
+                    <Parameter Name="PROFIT_CTR" Type="Edm.String" Mode="In" MaxLength="10" Nullable="true" sap:label="Centro de beneficio" sap:quickinfo="Centro de beneficio"/>
+                    <Parameter Name="HOUSEBANKID" Type="Edm.String" Mode="In" MaxLength="5" Nullable="true" sap:label="Banco propio" sap:quickinfo="Clave breve para banco propio"/>
+                    <Parameter Name="HOUSEBANKACCTID" Type="Edm.String" Mode="In" MaxLength="5" Nullable="true" sap:label="ID de cuenta" sap:quickinfo="Clave breve para un banco/cuenta"/>
+                    <Parameter Name="ITEM_TEXT" Type="Edm.String" Mode="In" MaxLength="50" Nullable="true" sap:label="Texto" sap:quickinfo="Texto posición"/>
+                    <Parameter Name="ALLOC_NMBR" Type="Edm.String" Mode="In" MaxLength="18" Nullable="true" sap:label="Asignación" sap:quickinfo="Número de asignación"/>
+                    <Parameter Name="ITEMNO_ACCCUR" Type="Edm.String" Mode="In" MaxLength="10" Nullable="true" sap:label="Posición" sap:quickinfo="Número de posición del documento FI"/>
+                    <Parameter Name="CURRENCY" Type="Edm.String" Mode="In" MaxLength="5" Nullable="true" sap:label="Moneda" sap:quickinfo="Clave de moneda"/>
+                    <Parameter Name="CURRENCY_ISO" Type="Edm.String" Mode="In" MaxLength="10" Nullable="true"/>
+                    <Parameter Name="CUSTOMER" Type="Edm.String" Mode="In" MaxLength="10" Nullable="true"/>
+                    <Parameter Name="AMT_DOCCUR" Type="Edm.String" Mode="In" MaxLength="10" Nullable="true"/>
+                    <Parameter Name="REF_DOC" Type="Edm.String" Mode="In" MaxLength="10" Nullable="true"/>
+                </FunctionImport>
+                <FunctionImport Name="ProcessBatch" ReturnType="Collection(cds_zfi_i_apl_pagos.ZFID_I_APL_PAGOS_RES)" m:HttpMethod="POST">
+                    <Parameter Name="JsonData" Type="Edm.String" Mode="In" Nullable="true" sap:label="JSON Array of Documents"/>
+                </FunctionImport>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <Annotations Target="cds_zfi_i_apl_pagos.cds_zfi_i_apl_pagos_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+            </Annotations>
+            <Annotations Target="cds_zfi_i_apl_pagos.cds_zfi_i_apl_pagos_Entities/ProcessPayments" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zfi_i_apl_pagos.cds_zfi_i_apl_pagos_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Org.OData.Capabilities.V1.BatchSupport">
+                    <Record Type="Org.OData.Capabilities.V1.BatchSupportType">
+                        <PropertyValue Property="ReferencesAcrossChangeSetsSupported" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <atom:link rel="self" href="/sap/opu/odata/sap/ZFI_I_APL_PAGOS_O2/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="/sap/opu/odata/sap/ZFI_I_APL_PAGOS_O2/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

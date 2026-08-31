@@ -1,0 +1,347 @@
+<mvc:View controllerName="com.alen.fi.aplicacionpagos.apliacionpagos.controller.InitialView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+	xmlns:u="sap.ui.unified"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns="sap.m"
+    
+    
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:upload="sap.ui.unified"
+    >
+    <Page id="page" title="{i18n>title}" class="sapUiContentPadding">
+
+        <!--<content>
+            <HBox id="hbox" class="sapUiSmallMargin">
+                <VBox id="vbox" class="sapUiSmallMargin">
+                <VBox id="vboxFile" class="sapUiSmallMargin">
+                    <HBox id="hboxFile" class="sapUiSmallMargin">
+                        <Label id="lblAmount" text="{i18n>lblFile}" labelFor="inputAmount" />
+                        <u:FileUploader
+                            id="fileUploaderPrev"
+                            name="myFileUpload"
+                            uploadUrl="upload/"
+                            tooltip="{i18n>inputFile}"
+
+                            uploadComplete=".handleUploadComplete"/>
+                        <Button id="btnUpload" type="Emphasized"
+                            text="{i18n>btnUpload}"
+                            press=".handleUploadPress"/>
+                    </HBox>
+                    <HBox id="hboxTabBar">
+                        <IconTabBar
+                            id="idIconTabBar"
+                            select=".onFilterSelect"
+                            class="sapUiResponsiveContentPadding">
+                            <items>                          
+                                <IconTabFilter id="itfPagos"
+                                    icon="sap-icon://begin"
+                                    iconColor="Positive"
+                                    count="{/ProductCollectionStats/Counts/Weight/Ok}"
+                                    text="{i18n>itfPagos}"
+                                    key="Pagos">
+                                    <smartTable:SmartTable id="smartTablePagos" entitySet="LineItemsSet" smartFilterId="smartFilterBar"
+                                        tableType="ResponsiveTable" enableExport="true" beforeExport=".onBeforeExport"
+                                        useVariantManagement="false" useTablePersonalisation="true" header="{i18n>itfPagos}"
+                                        showRowCount="true" persistencyKey="SmartTableAnalytical_Explored" enableAutoBinding="true"
+                                        demandPopin="true" class="sapUiResponsiveContentPadding" showDetailsButton="true" enableAutoColumnWidth="true" editTogglable="true"/>
+                                </IconTabFilter>
+                                <IconTabFilter id="itfNcre"
+                                    icon="sap-icon://compare"
+                                    iconColor="Critical"
+                                    count="{/ProductCollectionStats/Counts/Weight/Heavy}"
+                                    text="{i18n>itfNcre}"
+                                    key="Ncre">
+                                        <smartTable:SmartTable id="smartTableNcre" entitySet="LineItemsSet" smartFilterId="smartFilterBar"
+                                            tableType="ResponsiveTable" enableExport="true" beforeExport=".onBeforeExport"
+                                            useVariantManagement="false" useTablePersonalisation="true" header="{i18n>itfNcre}"
+                                            showRowCount="true" persistencyKey="SmartTableAnalytical_Explored" enableAutoBinding="true"
+                                            demandPopin="true" class="sapUiResponsiveContentPadding" showDetailsButton="true" enableAutoColumnWidth="true" editTogglable="true"/>
+                                </IconTabFilter>
+                                <IconTabFilter id="itfNcar"
+                                    icon="sap-icon://inventory"
+                                    iconColor="Negative"
+                                    count="{/ProductCollectionStats/Counts/Weight/Overweight}"
+                                    text="{i18n>itfNcar}"
+                                    key="Ncar">
+                                        <smartTable:SmartTable id="smartTableNcar" entitySet="LineItemsSet" smartFilterId="smartFilterBar"
+                                            tableType="ResponsiveTable" enableExport="true" beforeExport=".onBeforeExport"
+                                            useVariantManagement="false" useTablePersonalisation="true" header="{i18n>itfNcar}"
+                                            showRowCount="true" persistencyKey="SmartTableAnalytical_Explored" enableAutoBinding="true"
+                                            demandPopin="true" class="sapUiResponsiveContentPadding" showDetailsButton="true" enableAutoColumnWidth="true" editTogglable="true"/>
+                                </IconTabFilter>
+                            </items>
+                            <content>
+                                
+                            </content>
+                        </IconTabBar>
+                    </HBox>
+                    <HBox id="hboxFileList" class="sapUiSmallMargin">
+
+                    </HBox>
+                    </VBox>
+                </VBox>
+            </HBox>
+        </content>-->
+
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <!-- Panel de Carga de Excel -->
+                <Panel
+                    headerText="Cargar Archivo Excel"
+                    expandable="true"
+                    expanded="true"
+                    width="auto"
+                    class="sapUiResponsiveMargin">
+                    <content>
+                        <VBox class="sapUiSmallMargin">
+                            <!-- File Uploader -->
+                            <HBox alignItems="Center" justifyContent="SpaceBetween">
+                                <VBox width="70%">
+                                    <upload:FileUploader
+                                        id="fileUploader"
+                                        name="excelUpload"
+                                        uploadUrl=""
+                                        tooltip="Seleccione un archivo Excel"
+                                        fileType="xlsx,xls"
+                                        placeholder="Seleccione archivo Excel..."
+                                        change="onFileChange"
+                                        width="100%"
+                                        buttonText="Examinar"
+                                        style="Emphasized"/>
+                                    <Text
+                                        text="Formatos permitidos: .xlsx, .xls"
+                                        class="sapUiTinyMarginTop"/>
+                                </VBox>
+                                <VBox width="28%">
+                                    <Button
+                                        id="btnLoadExcel"
+                                        text="Cargar Excel"
+                                        icon="sap-icon://upload"
+                                        type="Emphasized"
+                                        press="onLoadExcel"
+                                        enabled="false"
+                                        width="100%"/>
+                                    <Button
+                                        id="btnDownloadTemplate"
+                                        text="Descargar Template"
+                                        icon="sap-icon://download"
+                                        type="Default"
+                                        press="onDownloadTemplate"
+                                        class="sapUiTinyMarginTop"
+                                        width="100%"/>
+                                </VBox>
+                            </HBox>
+                            <!-- Progress Indicator -->
+                            <ProgressIndicator
+                                id="progressIndicator"
+                                visible="false"
+                                percentValue="0"
+                                displayValue="Procesando..."
+                                showValue="true"
+                                state="Information"
+                                class="sapUiMediumMarginTop"/>
+                            <!-- Información de registros -->
+                            <HBox
+                                id="recordsInfo"
+                                visible="false"
+                                alignItems="Center"
+                                justifyContent="SpaceBetween"
+                                class="sapUiSmallMarginTop">
+                                <MessageStrip
+                                    text="{viewModel>/recordsMessage}"
+                                    type="{viewModel>/messageType}"
+                                    showIcon="true"
+                                    class="sapUiSmallMarginTop">
+                                </MessageStrip>
+                            </HBox>
+                            <HBox class="sapUiMediumMarginEnd">
+                                <Label text=""></Label>
+                            </HBox>
+                            <HBox class="sapUiMediumMarginEnd">
+                                <Label text="" labelFor="groupE" />
+                                <RadioButtonGroup id="groupE" valueState="Information" columns="3">
+                                    <RadioButton text="{i18n>itfPagos}" selected="true" icon="sap-icon://document"/>
+                                    <RadioButton text="{i18n>itfNcre}" />
+                                    <RadioButton text="{i18n>itfNcar}" />
+                                </RadioButtonGroup>
+                            </HBox>
+                        </VBox>
+                    </content>
+                </Panel>
+                <!-- Panel de Acciones -->
+                <!--<Panel
+                    headerText="Acciones"
+                    expandable="true"
+                    expanded="true"
+                    class="sapUiResponsiveMargin"
+                    visible="{= ${viewModel>/recordsCount} > 0}">
+                    <content>
+                        <Toolbar>
+                            <ToolbarSpacer/>
+                            <Button
+                                text="Validar Datos"
+                                icon="sap-icon://validate"
+                                type="Default"
+                                press="onValidateData"/>
+                            <Button
+                                text="Procesar Documentos"
+                                icon="sap-icon://save"
+                                type="Success"
+                                press="onProcessDocuments"
+                                enabled="{viewModel>/dataValidated}"/>
+                            <Button
+                                text="Limpiar Tabla"
+                                icon="sap-icon://delete"
+                                type="Reject"
+                                press="onClearTable"/>
+                        </Toolbar>
+                    </content>
+                </Panel>-->
+                <!-- SmartTable con datos cargados -->
+                <Panel
+                    headerText="Documentos Cargados ({viewModel>/recordsCount})"
+                    expandable="true"
+                    expanded="true"
+                    class="sapUiResponsiveMargin"
+                    width="auto"
+                    visible="{= ${viewModel>/recordsCount} > 0}">
+                    <content>
+                        <smartTable:SmartTable
+                            id="smartTableDocuments"
+                            entitySet="DocumentSet"
+                            tableType="ResponsiveTable"
+                            useExportToExcel="true"
+                            useVariantManagement="false"
+                            useTablePersonalisation="true"
+                            header="Listado de Documentos"
+                            showRowCount="true"
+                            enableAutoBinding="false"
+                            class="sapUiResponsiveContentPadding">
+                            <smartTable:customToolbar>
+                                <OverflowToolbar design="Transparent">
+                                    <ToolbarSpacer/>
+                                    <OverflowToolbarButton
+                                        icon="sap-icon://excel-attachment"
+                                        text="Exportar a Excel"
+                                        press="onExportToExcel"
+                                        tooltip="Exportar tabla a Excel"/>
+                                </OverflowToolbar>
+                            </smartTable:customToolbar>
+                            <!-- Tabla interna -->
+                            <Table
+                                id="documentsTable"
+                                items="{documentsModel>/documents}"
+                                mode="MultiSelect"
+                                growing="true"
+                                growingThreshold="20"
+                                growingScrollToLoad="true">
+                                <columns>
+                                    <Column width="4em">
+                                        <Text text="#"/>
+                                    </Column>
+                                    <Column width="8em">
+                                        <Text text="Sociedad"/>
+                                    </Column>
+                                    <Column width="8em">
+                                        <Text text="Tipo Doc"/>
+                                    </Column>
+                                    <Column width="10em">
+                                        <Text text="Fecha Doc"/>
+                                    </Column>
+                                    <Column width="10em">
+                                        <Text text="Fecha Cont"/>
+                                    </Column>
+                                    <Column width="12em">
+                                        <Text text="Ref. Externa"/>
+                                    </Column>
+                                    <Column width="8em">
+                                        <Text text="Ejercicio"/>
+                                    </Column>
+                                    <Column width="15em">
+                                        <Text text="Texto Cabecera"/>
+                                    </Column>
+                                    <Column width="8em">
+                                        <Text text="Pos"/>
+                                    </Column>
+                                    <Column width="12em">
+                                        <Text text="Cuenta Mayor"/>
+                                    </Column>
+                                    <Column width="8em">
+                                        <Text text="Ind. IVA"/>
+                                    </Column>
+                                    <Column width="10em">
+                                        <Text text="Centro Benef"/>
+                                    </Column>
+                                    <Column width="10em">
+                                        <Text text="Banco"/>
+                                    </Column>
+                                    <Column width="12em">
+                                        <Text text="Cuenta Banco"/>
+                                    </Column>
+                                    <Column width="15em">
+                                        <Text text="Texto Posición"/>
+                                    </Column>
+                                    <Column width="12em">
+                                        <Text text="Asignación"/>
+                                    </Column>
+                                    <Column width="8em">
+                                        <Text text="Moneda"/>
+                                    </Column>
+                                    <Column width="10em">
+                                        <Text text="Cliente"/>
+                                    </Column>
+                                    <Column width="12em">
+                                        <Text text="Importe"/>
+                                    </Column>
+                                    <Column width="12em">
+                                        <Text text="Ref. Doc"/>
+                                    </Column>
+                                    <Column width="10em">
+                                        <Text text="Estado"/>
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{documentsModel>rowNumber}"/>
+                                            <Text text="{documentsModel>COMP_CODE}"/>
+                                            <Text text="{documentsModel>DOC_TYPE}"/>
+                                            <Text text="{documentsModel>DOC_DATE}"/>
+                                            <Text text="{documentsModel>PSTNG_DATE}"/>
+                                            <Text text="{documentsModel>REF_DOC_NO}"/>
+                                            <Text text="{documentsModel>FISC_YEAR}"/>
+                                            <Text text="{documentsModel>HEADER_TXT}"/>
+                                            <Text text="{documentsModel>ITEMNO_ACC}"/>
+                                            <Text text="{documentsModel>GL_ACCOUNT}"/>
+                                            <Text text="{documentsModel>TAX_CODE}"/>
+                                            <Text text="{documentsModel>PROFIT_CTR}"/>
+                                            <Text text="{documentsModel>HOUSEBANKID}"/>
+                                            <Text text="{documentsModel>HOUSEBANKACCTID}"/>
+                                            <Text text="{documentsModel>ITEM_TEXT}"/>
+                                            <Text text="{documentsModel>ALLOC_NMBR}"/>
+                                            <Text text="{documentsModel>CURRENCY}"/>
+                                            <Text text="{documentsModel>CUSTOMER}"/>
+                                            <Text text="{documentsModel>AMT_DOCCUR}"/>
+                                            <Text text="{documentsModel>REF_DOC}"/>
+                                            <ObjectStatus
+                                                text="{documentsModel>status}"
+                                                state="{documentsModel>statusState}"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </smartTable:SmartTable>
+                    </content>
+                </Panel>
+            </VBox>
+        </content>
+        <footer>
+			<Toolbar id="toolbar" >
+				<ToolbarSpacer id="tbrSpacer"/>
+				<Button id="btnSend" type="Emphasized" text="{i18n>btnSend}" press="onProcessDocuments" />
+				<Button id="btnClear" type="Default" text="{i18n>btnClear}" press="onClearTable" />
+			</Toolbar>
+		</footer>
+    </Page>
+</mvc:View>

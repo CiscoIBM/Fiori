@@ -1,0 +1,51 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:u="sap.ui.unified">
+    <Dialog
+        id="cargaMasivaDialog"
+        title="Carga Masiva desde Excel"
+        contentWidth="500px"
+        resizable="true"
+        draggable="true">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <VBox width="100%" alignItems="End">
+                    <Button
+                        id="btnDownloadTemplate"
+                        text="Descargar Template"
+                        icon="sap-icon://download"
+                        type="Default"
+                        press="onDownloadTemplate"
+                        
+                        width="100%"/>
+                </VBox>
+                <Label text="Seleccione archivo Excel:" class="sapUiSmallMarginTop"/>
+                <u:FileUploader
+                    id="fileUploader"
+                    name="excelFile"
+                    placeholder="Seleccione un archivo..."
+                    fileType="xlsx,xls"
+                    change="onFileChange"
+                    width="100%"
+                    class="sapUiSmallMarginTop"/>
+                <Text
+                    text="Formatos permitidos: .xlsx, .xls"
+                    class="sapUiTinyMarginTop"/>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button
+                text="Cargar"
+                type="Emphasized"
+                press="onUploadExcel"
+                icon="sap-icon://upload"/>
+        </beginButton>
+        <endButton>
+            <Button
+                text="Cancelar"
+                press="onCancelarCargaMasiva"
+                icon="sap-icon://decline"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

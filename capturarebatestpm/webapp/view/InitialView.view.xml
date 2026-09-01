@@ -1,0 +1,324 @@
+<mvc:View controllerName="com.alen.sd.capturarebatestpm.controller.InitialView"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    displayBlock="true">
+    <Page id="page" title="{i18n>title}" showNavButton="false">
+        <content>
+            <Panel
+                headerText="Campos de entrada"
+                expandable="true"
+                expanded="true"
+                class="sapUiResponsiveMargin"
+                width="auto">
+                <content>
+                    <VBox class="sapUiSmallMargin">
+                        <!-- Grid Layout para campos en línea -->
+                        <HBox class="sapUiTinyMarginBottom">
+                            <VBox width="33%" >
+                                <Label text="Tipo captura" class="sapUiTinyMarginBottom"/>
+                                <ComboBox
+                                    id="cbTipoCap"
+                                    placeholder="Seleccione tipo de captura"
+                                    items="{/getTCapturaSet}" 
+                                    width="95%">
+                                    <core:Item key="{ZDE_IDCAPTURA}" text="{ZDE_IDCAPTURA} {ZDE_DESC}"/>
+                                </ComboBox>
+                            </VBox>
+                            <VBox width="33%" class="sapUiTinyMarginEnd">
+                                <Label text="Vigencia" required="false" class="sapUiTinyMarginBottom"/>
+                                <ComboBox
+                                    id="cbVigencia"
+                                    width="95%"
+                                    placeholder="Seleccione una opción"
+                                    required="false"
+                                    selectionChange=".onVigenciaChange">
+                                    <core:Item key="MENSUAL" text="Mensual"/>
+                                    <core:Item key="BIMESTRAL" text="Bimestral"/>
+                                    <core:Item key="TRIMESTRAL" text="Trimestral"/>
+                                    <core:Item key="SEMESTRAL" text="Semestral"/>
+                                    <core:Item key="ANUAL" text="Anual"/>
+                                    <core:Item key="LIBRE" text="Libre"/>
+                                </ComboBox>
+                            </VBox>
+                            <VBox width="16%" class="sapUiTinyMarginEnd">
+                                <Label text="Fecha inicio" required="true" class="sapUiTinyMarginBottom"/>
+                                <DatePicker
+                                    id="dpDateFrom"
+                                    enabled="false"
+                                    editable="false"
+                                    width="95%"
+                                    value="{/dateFrom}"
+                                    valueFormat="yyyy-MM-dd"
+                                    displayFormat="dd/MM/yyyy"
+                                    placeholder="DD/MM/AAAA"
+                                    required="true"
+                                    change=".onDateFromChange"/>
+                            </VBox>
+                            <VBox width="15%" class="sapUiTinyMarginEnd">
+                                <Label text="Fecha fin" required="true" class="sapUiTinyMarginBottom"/>
+                                <DatePicker
+                                    id="dpDateTo"
+                                    enabled="false"
+                                    editable="false"
+                                    width="95%"
+                                    value="{/dateTo}"
+                                    valueFormat="yyyy-MM-dd"
+                                    displayFormat="dd/MM/yyyy"
+                                    placeholder="DD/MM/AAAA"
+                                    required="true"
+                                    change=".onDateToChange"/>
+                                
+                            </VBox>
+                        </HBox>
+                        <HBox class="sapUiTinyMarginBottom">
+                            <VBox width="33%" >
+                                <Label text="Tipo de Apoyo" required="true" class="sapUiTinyMarginBottom"/>
+                                <ComboBox
+                                    id="cbTipoCondicion"
+                                    placeholder="Seleccione tipo de condición"
+                                    items="{/getClcubSet}"
+                                    selectionChange="onTipoCondicionChange"
+                                    width="95%">
+                                    <core:Item key="{ZDE_CLAVESAP}" text="{ZDE_CLAVESAP} {ZDE_TIPOAPOYO}"/>
+                                </ComboBox>
+                            </VBox>
+                            <VBox width="51%" >
+                                <Label text="Nivel de aplicación" class="sapUiTinyMarginBottom"/>
+                                <Input
+                                    id="inputCondicionSeleccionada"
+                                    editable="false"
+                                    enabled="false"
+                                    value="{viewModel>/secuencia}"
+                                    width="95%"/>
+                            </VBox>
+                            <VBox width="14%" >
+                                <Label text="Status de liberación" class="sapUiTinyMarginBottom"/>
+                                <Input
+                                    id="inputStatus"
+                                    editable="false"
+                                    enabled="false"
+                                    value="A"
+                                    width="95%"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </content>
+            </Panel>
+            <Panel
+                headerText="Datos de Cabecera"
+                expandable="true"
+                expanded="false"
+                class="sapUiResponsiveMargin"
+                width="auto">
+                <content>
+                    <VBox class="sapUiSmallMargin">
+                        <!-- Grid Layout para campos en línea -->
+                        
+                        <HBox class="sapUiTinyMarginBottom">
+                            <VBox width="33%" id="vbHIENR" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/HIENR/visible}">
+                                <Label text="Jerarquía clien. 01" class="sapUiTinyMarginBottom"/>
+                                <Input
+                                    id="inputHIENR"
+                                    value="{viewModel>/header/HIENR}"
+                                    maxLength="10"
+                                    width="95%"
+                                    placeholder="Ingrese HIENR"/>
+                            </VBox>
+                            <VBox width="33%" class="sapUiTinyMarginEnd" id="vbKUNNR" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/KUNNR/visible}">
+                                <Label text="Solicitante" class="sapUiTinyMarginBottom"/>
+                                <Input
+                                    id="inputKUNNR"
+                                    value="{viewModel>/header/KUNNR}"
+                                    maxLength="10"
+                                    width="95%"
+                                    placeholder="Ingrese KUNNR"/>
+                            </VBox>
+                            <VBox width="33%" class="sapUiTinyMarginEnd" id="vbSPART" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/SPART/visible}">
+                                <Label text="Sector" class="sapUiTinyMarginBottom"/>
+                                <Input
+                                    id="inputSPART"
+                                    value="{viewModel>/header/SPART}"
+                                    maxLength="2"
+                                    width="95%"
+                                    placeholder="Ingrese SPART"/>
+                            </VBox>        
+                        </HBox>
+                        <HBox class="sapUiTinyMarginBottom">
+                            <VBox width="33%" id="vbVKORG" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/VKORG/visible}">
+                                <Label text="Organización ventas" class="sapUiTinyMarginBottom"/>
+                                <Input
+                                    id="inputVKORG"
+                                    value="{viewModel>/header/VKORG}"
+                                    maxLength="10"
+                                    width="95%"
+                                    placeholder="Ingrese VKORG"/>
+                            </VBox>
+                            <VBox width="33%" class="sapUiTinyMarginEnd" id="vbVTWEG" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/VTWEG/visible}">
+                                <Label text="Canal distribución" class="sapUiTinyMarginBottom"/>
+                                <Input
+                                    id="inputVTWEG"
+                                    value="{viewModel>/header/VTWEG}"
+                                    maxLength="2"
+                                    width="95%"
+                                    placeholder="Ingrese VTWEG"/>
+                            </VBox>
+                            <VBox width="33%" class="sapUiTinyMarginEnd" id="vbTPMID" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/ZZ1_CAMPANIAID_PCI/visible}">
+                                <Label text="TPM Id" class="sapUiTinyMarginBottom"/>
+                                <Input
+                                    id="inputZZ1_TPMID_PCI"
+                                    value="{viewModel>/header/ZZ1_TPMID_PCI}"
+                                    maxLength="20"
+                                    width="95%"
+                                    placeholder="Ingrese ZZ1_TPMID_PCI"/>
+                            </VBox>
+                            
+                        </HBox>
+                        <HBox class="sapUiTinyMarginBottom">
+                            <!--<VBox width="33%">
+                                <Label text="Es monto fijo" class="sapUiTinyMarginBottom"/>
+                                <Switch id="switchTipoCaptura" state="false" customTextOn="Si" customTextOff="No">
+                                    <layoutData>
+                                        <FlexItemData growFactor="1" />
+                                    </layoutData>
+                                </Switch>
+                            </VBox>-->
+                            <!--<VBox width="33%">
+                                <Label text="Agregar tipo captura" class="sapUiTinyMarginBottom"/>
+                                
+                                <ComboBox
+                                    id="cbTipoCaptura"
+                                    placeholder="Seleccione tipo de captura"
+                                    items="{/getTCapturaSet}"
+                                    
+                                    width="95%">
+                                    <core:Item key="{ZDE_IDCAPTURA}" text="{ZDE_IDCAPTURA} {ZDE_DESC}"/>
+                                </ComboBox>
+                            </VBox>-->
+                        </HBox>
+                    </VBox>
+                </content>
+            </Panel>
+            <!-- Toolbar con botones -->
+            <OverflowToolbar class="sapUiResponsiveMargin">
+                <ToolbarSpacer/>
+                <Button
+                    id="btnCargaManual"
+                    text="Carga Manual"
+                    icon="sap-icon://add"
+                    type="Emphasized"
+                    press="onCargaManual"/>
+                <Button
+                    id="btnCargaMasiva"
+                    text="Carga Masiva"
+                    icon="sap-icon://excel-attachment"
+                    type="Emphasized"
+                    press="onCargaMasiva"/>
+                
+            </OverflowToolbar>
+            <!-- Tabla de Detalle -->
+            <Panel
+                    headerText="Detalle de Condiciones ({= ${viewModel>/detalle}.length })"
+                    expandable="true"
+                    expanded="false"
+                    width="auto"
+                    class="sapUiResponsiveMargin">
+                    <content>
+                        <smartTable:SmartTable
+                                        id="smartTableDocuments"
+                                        tableType="ResponsiveTable"
+                                        useExportToExcel="true"
+                                        useVariantManagement="false"
+                                        useTablePersonalisation="true"
+                                        header="Listado de Documentos"
+                                        showRowCount="true"
+                                        enableAutoBinding="false"
+                                        class="sapUiResponsiveContentPadding">
+                            <Table
+                                id="tableDetalle"
+                                items="{viewModel>/detalle}"
+                                growing="true"
+                                growingThreshold="20"
+                                mode="Delete"
+                                delete="onDeleteItem"
+                                growingScrollToLoad="true">
+                               <!-- <headerToolbar>
+                                    <OverflowToolbar>
+                                        <Title text="Detalle de Condiciones ({= ${viewModel>/detalle}.length })"/>
+                                    </OverflowToolbar>
+                                </headerToolbar>-->
+                                <columns>
+                                    <Column width="12em" id="ctbCMPGN" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/CMPGN_ID/visible}">
+                                        <Text text="CMPGN_ID"/>
+                                    </Column>
+                                    <Column width="12em" id="ctbMATNR" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/MATNR/visible}">
+                                        <Text text="MATNR"/>
+                                    </Column>
+                                    <Column width="12em" id="ctbMVGR1" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/MVGR1/visible}">
+                                        <Text text="MVGR1"/>
+                                    </Column>
+                                    <Column width="12em" id="ctbPRODH1" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/PRODH1/visible}">
+                                        <Text text="PRODH1"/>
+                                    </Column>
+                                    <Column width="12em" id="ctbPRODH2" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/PRODH2/visible}">
+                                        <Text text="PRODH2"/>
+                                    </Column>
+                                    <Column width="12em" id="ctbPRODH3" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/PRODH3/visible}">
+                                        <Text text="PRODH3"/>
+                                    </Column>
+                                    <Column width="12em" id="ctbCAMPID" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/ZZ1_CAMPANIAID_PCI/visible}">
+                                        <Text text="ZZ1_CAMPANIAID_PCI"/>
+                                    </Column>
+                                    <Column width="12em" id="ctbKFRST" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/KFRST/visible}">
+                                        <Text text="KFRST"/>
+                                    </Column>
+                                    <Column width="12em" id="ctbKBETR" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/KBETR/visible}">
+                                        <Text text="KBETR"/>
+                                    </Column>
+                                    <Column width="12em" id="ctbWAERS" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/WAERS/visible}">
+                                        <Text text="WAERS"/>
+                                    </Column>
+                                </columns>
+                                <items>
+                                    <ColumnListItem>
+                                        <cells>
+                                            <Text text="{viewModel>CMPGN_ID}"/>
+                                            <Text text="{viewModel>MATNR}"/>
+                                            <Text text="{viewModel>MVGR1}"/>
+                                            <Text text="{viewModel>PRODH1}"/>
+                                            <Text text="{viewModel>PRODH2}"/>
+                                            <Text text="{viewModel>PRODH3}"/>
+                                            <Text text="{viewModel>ZZ1_CAMPANIAID_PCI}"/>
+                                            <Text text="{viewModel>KFRST}"/>
+                                            <Text text="{viewModel>KBETR}"/>
+                                            <Text text="{viewModel>WAERS}"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </smartTable:SmartTable>
+                    </content>
+            </Panel>
+        </content>
+        <footer>
+			<Toolbar id="toolbar" >
+				<ToolbarSpacer id="tbrSpacer"/>
+                <Button
+                    id="btnEnviar"
+                    text="Enviar"
+                    icon="sap-icon://paper-plane"
+                    type="Emphasized"
+                    press="onEnviar"/>
+                <Button
+                    id="btnLimpiar"
+                    text="Limpiar"
+                    icon="sap-icon://clear-filter"
+                    type="default"
+                    press="onLimpiar"/>
+            </Toolbar>
+        </footer>
+    </Page>
+</mvc:View>

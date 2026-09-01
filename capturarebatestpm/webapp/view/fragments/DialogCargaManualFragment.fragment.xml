@@ -1,0 +1,106 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form">
+    <Dialog
+        id="cargaManualDialog"
+        title="Carga Manual de Registro"
+        contentWidth="600px"
+        resizable="true"
+        draggable="true">
+        <content>
+            <f:SimpleForm
+                editable="true"
+                layout="ResponsiveGridLayout"
+                labelSpanXL="4"
+                labelSpanL="4"
+                labelSpanM="4"
+                labelSpanS="12"
+                adjustLabelSpan="false"
+                emptySpanXL="0"
+                emptySpanL="0"
+                emptySpanM="0"
+                emptySpanS="0"
+                columnsXL="1"
+                columnsL="1"
+                columnsM="1"
+                singleContainerFullSize="false">
+                <f:content>
+                    <Label text="CMPGN_ID" required="true"/>
+                    <Input
+                        id="inpCMPGN" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/CMPGN_ID/visible}"
+                        value="{tempModel>/CMPGN_ID}"
+                        placeholder="Ingrese CMPGN_ID"
+                        maxLength="50"/>
+                    <Label text="MATNR" required="true"/>
+                    <Input
+                        id="inpMATNR" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/MATNR/visible}"
+                        value="{tempModel>/MATNR}"
+                        placeholder="Ingrese MATNR"
+                        maxLength="18"/>
+                    <Label text="MVGR1" required="true"/>
+                    <Input
+                        id="inpMVGR1" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/MVGR1/visible}"
+                        value="{tempModel>/MVGR1}"
+                        placeholder="Ingrese MVGR1"
+                        maxLength="3"/>
+                    <Label text="PRODH1" required="true"/>
+                    <Input
+                        id="inpPRODH1" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/PRODH1/visible}"
+                        value="{tempModel>/PRODH1}"
+                        placeholder="Ingrese PRODH1"
+                        maxLength="18"/>
+                    <Label text="PRODH2" required="true"/>
+                    <Input
+                        id="inpPRODH2" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/PRODH2/visible}"
+                        value="{tempModel>/PRODH2}"
+                        placeholder="Ingrese PRODH2"
+                        maxLength="18"/>
+                    <Label text="PRODH3" required="true"/>
+                    <Input
+                        id="inpPRODH3" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/PRODH3/visible}"
+                        value="{tempModel>/PRODH3}"
+                        placeholder="Ingrese PRODH3"
+                        maxLength="18"/>
+                    <Label text="ZZ1_CAMPANIAID_PCI" required="true"/>
+                    <Input
+                        id="inpCAMPID" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/ZZ1_CAMPANIAID_PCI/visible}"
+                        value="{tempModel>/ZZ1_CAMPANIAID_PCI}"
+                        placeholder="Ingrese ZZ1_CAMPANIAID_PCI"
+                        maxLength="50"/>
+                    <Label text="KFRST" required="true"/>
+                    <Input
+                        id="inpKFRST" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/KFRST/visible}"
+                        value="{tempModel>/KFRST}"
+                        placeholder="Ingrese KFRST"
+                        maxLength="10"/>
+                    <Label text="KBETR" required="true"/>
+                    <Input
+                        id="inpKBETR" 
+                        value="{tempModel>/KBETR}"
+                        placeholder="Ingrese KBETR"
+                        maxLength="10"/>
+                    <Label text="WAERS" required="true"/>
+                    <Input
+                        id="inpWAERS" 
+                        value="{tempModel>/WAERS}"
+                        placeholder="Ingrese WAERS"
+                        maxLength="10"/>
+                </f:content>
+            </f:SimpleForm>
+        </content>
+        <beginButton>
+            <Button
+                text="Agregar"
+                type="Emphasized"
+                press="onAgregarManual"
+                icon="sap-icon://add"/>
+        </beginButton>
+        <endButton>
+            <Button
+                text="Cancelar"
+                press="onCancelarCargaManual"
+                icon="sap-icon://decline"/>
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

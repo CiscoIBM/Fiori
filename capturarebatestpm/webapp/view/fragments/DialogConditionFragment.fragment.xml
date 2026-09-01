@@ -1,0 +1,16 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <SelectDialog
+        id="condicionDialog"
+        title="Seleccionar Secuencia"
+        confirm="onCondicionSelect"
+        cancel="onCancelCondicionDialog"
+        >
+        <!--items="{/getSecuenciaSet}"
+        <StandardListItem
+            title="{tabdesc}"
+            description="{idtable}"
+            type="Active"/>-->
+    </SelectDialog>
+</core:FragmentDefinition>

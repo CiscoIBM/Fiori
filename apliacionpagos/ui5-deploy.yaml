@@ -18,9 +18,9 @@ builder:
           url: http://s4dev:4300
           client: '100'
         app:
-          name: ZAPLICAPAGOS
-          description: Update app
-          package: zrtr
+          name: ZAPLICAPAGOSV3
+          description: Version 3
+          package: ZRTR_STD
           transport: S4DK904775
         exclude:
           - /test/

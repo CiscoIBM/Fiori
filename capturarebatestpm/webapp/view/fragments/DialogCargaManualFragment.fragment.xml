@@ -26,65 +26,91 @@
                 columnsM="1"
                 singleContainerFullSize="false">
                 <f:content>
-                    <Label text="CMPGN_ID" required="true"/>
+                    <Label text="ID Compañia" required="false"/>
                     <Input
+                        required="false"
                         id="inpCMPGN" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/CMPGN_ID/visible}"
                         value="{tempModel>/CMPGN_ID}"
-                        placeholder="Ingrese CMPGN_ID"
+                        placeholder="Ingrese ID Compañia"
                         maxLength="50"/>
-                    <Label text="MATNR" required="true"/>
-                    <Input
+                    <Label text="Material" required="true"/>
+                    <ComboBox
+                        required="true"
                         id="inpMATNR" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/MATNR/visible}"
-                        value="{tempModel>/MATNR}"
-                        placeholder="Ingrese MATNR"
-                        maxLength="18"/>
-                    <Label text="MVGR1" required="true"/>
-                    <Input
+                        selectedKey="{tempModel>/MATNR}"
+                        placeholder="Ingrese Material"
+                        
+                        items="{
+                                                path: '/getMaterial',
+                                                length: 30
+                                            }"
+                        >
+                        <core:Item key="{Material}" text="{Material} {MaterialName}"/>
+                    </ComboBox>
+                    <Label text="Gpo. Mat." required="true"/>
+                    <ComboBox
                         id="inpMVGR1" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/MVGR1/visible}"
-                        value="{tempModel>/MVGR1}"
-                        placeholder="Ingrese MVGR1"
-                        maxLength="3"/>
-                    <Label text="PRODH1" required="true"/>
-                    <Input
+                        selectedKey="{tempModel>/MVGR1}"
+                        placeholder="Ingrese Gpo. Mat."
+                        items="{
+                                                path: '/getMatGP',
+                                                length: 30
+                                            }"
+                        >
+                        <core:Item key="{MaterialGroup}" text="{MaterialGroup} {MaterialGroupName}"/>
+                    </ComboBox>
+                    <Label text="Marca" required="true"/>
+                    <ComboBox
                         id="inpPRODH1" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/PRODH1/visible}"
-                        value="{tempModel>/PRODH1}"
-                        placeholder="Ingrese PRODH1"
-                        maxLength="18"/>
-                    <Label text="PRODH2" required="true"/>
-                    <Input
+                        selectedKey="{tempModel>/PRODH1}"
+                        placeholder="Marca"
+                        items="{/getProdh(p_level='1')/Set}"
+                        maxLength="18">
+                        <core:Item key="{HierarchySegment}" text="{HierarchySegment} {ProductHierarchyNodeText}"/>
+                    </ComboBox>    
+                    <Label text="Extensión" required="true"/>
+                    <ComboBox
                         id="inpPRODH2" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/PRODH2/visible}"
-                        value="{tempModel>/PRODH2}"
-                        placeholder="Ingrese PRODH2"
-                        maxLength="18"/>
-                    <Label text="PRODH3" required="true"/>
-                    <Input
+                        selectedKey="{tempModel>/PRODH2}"
+                        placeholder="Extensión"
+                        items="{/getProdh(p_level='2')/Set}"
+                        maxLength="18">
+                        <core:Item key="{HierarchySegment}" text="{HierarchySegment} {ProductHierarchyNodeText}"/>
+                    </ComboBox>   
+                    <Label text="Tamaño" required="true"/>
+                    <ComboBox
                         id="inpPRODH3" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/PRODH3/visible}"
-                        value="{tempModel>/PRODH3}"
-                        placeholder="Ingrese PRODH3"
-                        maxLength="18"/>
-                    <Label text="ZZ1_CAMPANIAID_PCI" required="true"/>
+                        selectedKey="{tempModel>/PRODH3}"
+                        placeholder="Tamaño"
+                        items="{/getProdh(p_level='3')/Set}"
+                        maxLength="18">
+                        <core:Item key="{HierarchySegment}" text="{HierarchySegment} {ProductHierarchyNodeText}"/>
+                    </ComboBox>
+                    <Label text="ID Compañia PCI" required="false"/>
                     <Input
                         id="inpCAMPID" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/ZZ1_CAMPANIAID_PCI/visible}"
                         value="{tempModel>/ZZ1_CAMPANIAID_PCI}"
-                        placeholder="Ingrese ZZ1_CAMPANIAID_PCI"
+                        placeholder="Ingrese ID Compañia PCI"
                         maxLength="50"/>
-                    <Label text="KFRST" required="true"/>
+                    <Label text="Status Liberación" required="true"/>
                     <Input
                         id="inpKFRST" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/KFRST/visible}"
                         value="{tempModel>/KFRST}"
-                        placeholder="Ingrese KFRST"
+                        placeholder="Ingrese Status"
                         maxLength="10"/>
-                    <Label text="KBETR" required="true"/>
+                    <Label text="Imp. Desc." required="true"/>
                     <Input
+                        required="true"
                         id="inpKBETR" 
                         value="{tempModel>/KBETR}"
-                        placeholder="Ingrese KBETR"
+                        placeholder="Ingrese Imp. Desc."
                         maxLength="10"/>
-                    <Label text="WAERS" required="true"/>
+                    <Label text="Moneda y/o %" required="true"/>
                     <Input
+                        required="true"
                         id="inpWAERS" 
                         value="{tempModel>/WAERS}"
-                        placeholder="Ingrese WAERS"
+                        placeholder="Ingrese Moneda y/o %"
                         maxLength="10"/>
                 </f:content>
             </f:SimpleForm>

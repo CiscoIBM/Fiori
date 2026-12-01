@@ -12,7 +12,7 @@ sap.ui.define([
     //var XLSX = window.XLSX;
     return Controller.extend("com.alen.fi.aplicacionpagos.apliacionpagos.controller.InitialView", {
         onInit() {
-            /*if (!window.XLSX) {
+            /*if (!window.XLSX)    {
                 MessageBox.error("La librería XLSX no está cargada. Por favor recargue la página.");
                 console.error("XLSX library not loaded!");
             }*/
@@ -359,12 +359,6 @@ sap.ui.define([
                 },
                 success: function (oData, response) {
 
-                    //console.log("=== RESPONSE COMPLETA ===");
-    //console.log("oData:", JSON.stringify(oData, null, 2));
-    //console.log("response:", response);
-    //console.log("results:", oData.results);
-    //console.log("========================");
-
                      //oModel.setUseBatch(bOriginalUseBatch);
                     BusyIndicator.hide();
                     var aResults = oData.results || [];
@@ -372,35 +366,24 @@ sap.ui.define([
                     var iError = 0;
                     // Actualizar estados en la tabla
                     aDocuments.forEach(function (oDoc, index) {
-                        var sSapMessage = response.headers["sap-message"];
-                        var oSapMessage = JSON.parse(sSapMessage);
-                        //console.log("SAP Message for document " + (index + 1) + ":", oSapMessage);
 
-                        oDoc.status = oSapMessage["message"].substring(2) ; //oSapMessage["severity"] + ": " + oSapMessage["message"] ;
-                            if (oSapMessage["severity"] === "info") {
-                                oDoc.statusState = "Success";
-                                oDoc.documentNumber = oSapMessage["message"] || "";
-                                iSuccess++;
-                            } else {
-                                oDoc.statusState = "Error";
-                                iError++;
-                            }
-                       /* if (aResults[index]) {
+                        if (aResults[index]) {
                             var oResult = aResults[index];
-                            oDoc.status = oResult.Status + ": " + oResult.Message;
-                            if (oResult.Status === "SUCCESS") {
+                            oDoc.status = oResult.message.substring(0,1); //oResult.Status + ": " + oResult.message;
+                            if (oResult.message.substring(0,1) === "S") {
                                 oDoc.statusState = "Success";
-                                oDoc.documentNumber = oResult.DocumentNumber || "";
+                                oDoc.RESP = oResult.message.substring(12,2) || "";
                                 iSuccess++;
                             } else {
                                 oDoc.statusState = "Error";
+                                oDoc.RESP = oResult.message.substring(200,2) || "";
                                 iError++;
                             }
                         } else {
                             oDoc.status = "Error: Sin respuesta del servidor";
                             oDoc.statusState = "Error";
                             iError++;
-                        }*/
+                        }
                     });
                     // Refrescar modelo
                     that.getView().getModel("documentsModel").refresh();

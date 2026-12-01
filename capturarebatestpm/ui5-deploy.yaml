@@ -20,7 +20,7 @@ builder:
         app:
           name: ZCAPTURACRM
           description: Captura de rebates crm
-          package: zotc_std
+          package: ZOTC_STD
           transport: S4DK905018
         exclude:
           - /test/

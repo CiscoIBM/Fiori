@@ -10,80 +10,6 @@
     xmlns:upload="sap.ui.unified"
     >
     <Page id="page" title="{i18n>title}" class="sapUiContentPadding">
-
-        <!--<content>
-            <HBox id="hbox" class="sapUiSmallMargin">
-                <VBox id="vbox" class="sapUiSmallMargin">
-                <VBox id="vboxFile" class="sapUiSmallMargin">
-                    <HBox id="hboxFile" class="sapUiSmallMargin">
-                        <Label id="lblAmount" text="{i18n>lblFile}" labelFor="inputAmount" />
-                        <u:FileUploader
-                            id="fileUploaderPrev"
-                            name="myFileUpload"
-                            uploadUrl="upload/"
-                            tooltip="{i18n>inputFile}"
-
-                            uploadComplete=".handleUploadComplete"/>
-                        <Button id="btnUpload" type="Emphasized"
-                            text="{i18n>btnUpload}"
-                            press=".handleUploadPress"/>
-                    </HBox>
-                    <HBox id="hboxTabBar">
-                        <IconTabBar
-                            id="idIconTabBar"
-                            select=".onFilterSelect"
-                            class="sapUiResponsiveContentPadding">
-                            <items>                          
-                                <IconTabFilter id="itfPagos"
-                                    icon="sap-icon://begin"
-                                    iconColor="Positive"
-                                    count="{/ProductCollectionStats/Counts/Weight/Ok}"
-                                    text="{i18n>itfPagos}"
-                                    key="Pagos">
-                                    <smartTable:SmartTable id="smartTablePagos" entitySet="LineItemsSet" smartFilterId="smartFilterBar"
-                                        tableType="ResponsiveTable" enableExport="true" beforeExport=".onBeforeExport"
-                                        useVariantManagement="false" useTablePersonalisation="true" header="{i18n>itfPagos}"
-                                        showRowCount="true" persistencyKey="SmartTableAnalytical_Explored" enableAutoBinding="true"
-                                        demandPopin="true" class="sapUiResponsiveContentPadding" showDetailsButton="true" enableAutoColumnWidth="true" editTogglable="true"/>
-                                </IconTabFilter>
-                                <IconTabFilter id="itfNcre"
-                                    icon="sap-icon://compare"
-                                    iconColor="Critical"
-                                    count="{/ProductCollectionStats/Counts/Weight/Heavy}"
-                                    text="{i18n>itfNcre}"
-                                    key="Ncre">
-                                        <smartTable:SmartTable id="smartTableNcre" entitySet="LineItemsSet" smartFilterId="smartFilterBar"
-                                            tableType="ResponsiveTable" enableExport="true" beforeExport=".onBeforeExport"
-                                            useVariantManagement="false" useTablePersonalisation="true" header="{i18n>itfNcre}"
-                                            showRowCount="true" persistencyKey="SmartTableAnalytical_Explored" enableAutoBinding="true"
-                                            demandPopin="true" class="sapUiResponsiveContentPadding" showDetailsButton="true" enableAutoColumnWidth="true" editTogglable="true"/>
-                                </IconTabFilter>
-                                <IconTabFilter id="itfNcar"
-                                    icon="sap-icon://inventory"
-                                    iconColor="Negative"
-                                    count="{/ProductCollectionStats/Counts/Weight/Overweight}"
-                                    text="{i18n>itfNcar}"
-                                    key="Ncar">
-                                        <smartTable:SmartTable id="smartTableNcar" entitySet="LineItemsSet" smartFilterId="smartFilterBar"
-                                            tableType="ResponsiveTable" enableExport="true" beforeExport=".onBeforeExport"
-                                            useVariantManagement="false" useTablePersonalisation="true" header="{i18n>itfNcar}"
-                                            showRowCount="true" persistencyKey="SmartTableAnalytical_Explored" enableAutoBinding="true"
-                                            demandPopin="true" class="sapUiResponsiveContentPadding" showDetailsButton="true" enableAutoColumnWidth="true" editTogglable="true"/>
-                                </IconTabFilter>
-                            </items>
-                            <content>
-                                
-                            </content>
-                        </IconTabBar>
-                    </HBox>
-                    <HBox id="hboxFileList" class="sapUiSmallMargin">
-
-                    </HBox>
-                    </VBox>
-                </VBox>
-            </HBox>
-        </content>-->
-
         <content>
             <VBox class="sapUiSmallMargin">
                 <!-- Panel de Carga de Excel -->
@@ -169,36 +95,7 @@
                         </VBox>
                     </content>
                 </Panel>
-                <!-- Panel de Acciones -->
-                <!--<Panel
-                    headerText="Acciones"
-                    expandable="true"
-                    expanded="true"
-                    class="sapUiResponsiveMargin"
-                    visible="{= ${viewModel>/recordsCount} > 0}">
-                    <content>
-                        <Toolbar>
-                            <ToolbarSpacer/>
-                            <Button
-                                text="Validar Datos"
-                                icon="sap-icon://validate"
-                                type="Default"
-                                press="onValidateData"/>
-                            <Button
-                                text="Procesar Documentos"
-                                icon="sap-icon://save"
-                                type="Success"
-                                press="onProcessDocuments"
-                                enabled="{viewModel>/dataValidated}"/>
-                            <Button
-                                text="Limpiar Tabla"
-                                icon="sap-icon://delete"
-                                type="Reject"
-                                press="onClearTable"/>
-                        </Toolbar>
-                    </content>
-                </Panel>-->
-                <!-- SmartTable con datos cargados -->
+                
                 <Panel
                     headerText="Documentos Cargados ({viewModel>/recordsCount})"
                     expandable="true"
@@ -298,8 +195,12 @@
                                         <Text text="Ref. Doc"/>
                                     </Column>
                                     <Column width="10em">
+                                        <Text text="Respuesta"/>
+                                    </Column>
+                                    <Column width="10em">
                                         <Text text="Estado"/>
                                     </Column>
+                                    
                                 </columns>
                                 <items>
                                     <ColumnListItem>
@@ -324,6 +225,7 @@
                                             <Text text="{documentsModel>CUSTOMER}"/>
                                             <Text text="{documentsModel>AMT_DOCCUR}"/>
                                             <Text text="{documentsModel>REF_DOC}"/>
+                                            <Text text="{documentsModel>RESP}"/>
                                             <ObjectStatus
                                                 text="{documentsModel>status}"
                                                 state="{documentsModel>statusState}"/>

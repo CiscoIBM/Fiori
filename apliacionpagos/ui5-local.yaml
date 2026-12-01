@@ -38,7 +38,7 @@ server:
       configuration:
         mountPath: /
         services:
-          - urlPath: /sap/opu/odata/sap/ZFI_I_APL_PAGOS_O2
+          - urlPath: /sap/opu/odata/sap/ZFI_I_APL_PAGOS_V2_O2
             metadataPath: ./webapp/localService/mainService/metadata.xml
             mockdataPath: ./webapp/localService/mainService/data
             generateMockData: true

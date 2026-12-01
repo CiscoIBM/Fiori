@@ -19,17 +19,18 @@
                         <!-- Grid Layout para campos en línea -->
                         <HBox class="sapUiTinyMarginBottom">
                             <VBox width="33%" >
-                                <Label text="Tipo captura" class="sapUiTinyMarginBottom"/>
+                                <Label text="Tipo captura" required="true" class="sapUiTinyMarginBottom"/>
                                 <ComboBox
                                     id="cbTipoCap"
                                     placeholder="Seleccione tipo de captura"
                                     items="{/getTCapturaSet}" 
+                                    selectionChange="onTipoCapturaChange"
                                     width="95%">
                                     <core:Item key="{ZDE_IDCAPTURA}" text="{ZDE_IDCAPTURA} {ZDE_DESC}"/>
                                 </ComboBox>
                             </VBox>
                             <VBox width="33%" class="sapUiTinyMarginEnd">
-                                <Label text="Vigencia" required="false" class="sapUiTinyMarginBottom"/>
+                                <Label text="Vigencia" required="true" class="sapUiTinyMarginBottom"/>
                                 <ComboBox
                                     id="cbVigencia"
                                     width="95%"
@@ -73,7 +74,7 @@
                                     change=".onDateToChange"/>
                                 
                             </VBox>
-                        </HBox>
+                        </HBox> 
                         <HBox class="sapUiTinyMarginBottom">
                             <VBox width="33%" >
                                 <Label text="Tipo de Apoyo" required="true" class="sapUiTinyMarginBottom"/>
@@ -87,13 +88,15 @@
                                 </ComboBox>
                             </VBox>
                             <VBox width="51%" >
-                                <Label text="Nivel de aplicación" class="sapUiTinyMarginBottom"/>
+                                <Label text="Nivel de aplicación" required="true" class="sapUiTinyMarginBottom"/>
                                 <Input
                                     id="inputCondicionSeleccionada"
-                                    editable="false"
-                                    enabled="false"
+                                    editable="true"
+                                    enabled="true"
                                     value="{viewModel>/secuencia}"
-                                    width="95%"/>
+                                    width="95%"
+                                    showValueHelp="true"
+                                    valueHelpRequest="onValueHelpCondicion"/>
                             </VBox>
                             <VBox width="14%" >
                                 <Label text="Status de liberación" class="sapUiTinyMarginBottom"/>
@@ -104,6 +107,36 @@
                                     value="A"
                                     width="95%"/>
                             </VBox>
+                        </HBox> 
+                        <HBox class="sapUiTinyMarginBottom" visible="false" id="hbPEP">
+                            <VBox width="33%" id="vbAUART" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/AUART/visible}">
+                                <Label text="Tipo de Nota" class="sapUiTinyMarginBottom"/>
+                                <Input
+                                    id="inputAUART"
+                                    value="{viewModel>/header/AUART}"
+                                    maxLength="10"
+                                    width="95%"
+                                    placeholder="Ingrese Tipo de Nota"/>
+                            </VBox>
+                            <VBox width="33%" class="sapUiTinyMarginEnd" id="vbAUGRU" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/AUGRU/visible}">
+                                <Label text="Motivo Pedido" class="sapUiTinyMarginBottom"/>
+                                <Input
+                                    required = "true"
+                                    id="inputAUGRU"
+                                    value="{viewModel>/header/AUGRU}"
+                                    maxLength="10"
+                                    width="95%"
+                                    placeholder="Motivo Pedido"/>
+                            </VBox>
+                            <VBox width="33%" class="sapUiTinyMarginEnd" id="vbPSPNR" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/PSPNR/visible}">
+                                <Label text="Elemento PEP" class="sapUiTinyMarginBottom"/>
+                                <Input
+                                    id="inputPSPNR"
+                                    value="{viewModel>/header/PSPNR}"
+                                    maxLength="20"
+                                    width="95%"
+                                    placeholder="Elemento PEP"/>
+                            </VBox>        
                         </HBox>
                     </VBox>
                 </content>
@@ -111,7 +144,7 @@
             <Panel
                 headerText="Datos de Cabecera"
                 expandable="true"
-                expanded="false"
+                expanded="true"
                 class="sapUiResponsiveMargin"
                 width="auto">
                 <content>
@@ -120,51 +153,65 @@
                         
                         <HBox class="sapUiTinyMarginBottom">
                             <VBox width="33%" id="vbHIENR" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/HIENR/visible}">
-                                <Label text="Jerarquía clien. 01" class="sapUiTinyMarginBottom"/>
+                                <Label text="Maxicadena" class="sapUiTinyMarginBottom"/>
                                 <Input
                                     id="inputHIENR"
                                     value="{viewModel>/header/HIENR}"
                                     maxLength="10"
                                     width="95%"
-                                    placeholder="Ingrese HIENR"/>
+                                    placeholder="Maxicadena"/>
                             </VBox>
                             <VBox width="33%" class="sapUiTinyMarginEnd" id="vbKUNNR" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/KUNNR/visible}">
-                                <Label text="Solicitante" class="sapUiTinyMarginBottom"/>
-                                <Input
+                                <Label text="Cadena" class="sapUiTinyMarginBottom"/>
+                                <ComboBox
+                                    required = "true"
                                     id="inputKUNNR"
-                                    value="{viewModel>/header/KUNNR}"
-                                    maxLength="10"
+                                    selectedKey="{viewModel>/header/KUNNR}"
+                                    items="{
+                                                path: '/getCustomer',
+                                                length: 30
+                                            }"
                                     width="95%"
-                                    placeholder="Ingrese KUNNR"/>
+                                    placeholder="Ingrese Cadena"
+                                    input=".onCustomerInput">
+                                    <core:ListItem key="{Customer}" text="{Customer} {CustomerName}"/>
+                                </ComboBox>
                             </VBox>
                             <VBox width="33%" class="sapUiTinyMarginEnd" id="vbSPART" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/SPART/visible}">
                                 <Label text="Sector" class="sapUiTinyMarginBottom"/>
-                                <Input
+                                <ComboBox
                                     id="inputSPART"
                                     value="{viewModel>/header/SPART}"
-                                    maxLength="2"
+                                    items="{/getSector}"
                                     width="95%"
-                                    placeholder="Ingrese SPART"/>
+                                    placeholder="Ingrese Sector">
+                                    <core:Item key="{Division}" text="{Division} {DivisionName}"/>
+                                </ComboBox>
                             </VBox>        
                         </HBox>
                         <HBox class="sapUiTinyMarginBottom">
                             <VBox width="33%" id="vbVKORG" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/VKORG/visible}">
                                 <Label text="Organización ventas" class="sapUiTinyMarginBottom"/>
-                                <Input
+                                
+                                <ComboBox
                                     id="inputVKORG"
                                     value="{viewModel>/header/VKORG}"
-                                    maxLength="10"
+                                    items="{/getSalesOrg}"
                                     width="95%"
-                                    placeholder="Ingrese VKORG"/>
+                                    placeholder="Ingrese Organización ventas">
+                                    <core:Item key="{SalesOrganization}" text="{SalesOrganization} {SalesOrganizationName}"/>
+                                </ComboBox>
                             </VBox>
                             <VBox width="33%" class="sapUiTinyMarginEnd" id="vbVTWEG" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/VTWEG/visible}">
                                 <Label text="Canal distribución" class="sapUiTinyMarginBottom"/>
-                                <Input
+                                <ComboBox
                                     id="inputVTWEG"
                                     value="{viewModel>/header/VTWEG}"
-                                    maxLength="2"
+                                    items="{/getDistCh}"
                                     width="95%"
-                                    placeholder="Ingrese VTWEG"/>
+                                    placeholder="Ingrese Canal distribución">
+                                    <core:Item key="{DistributionChannel}" text="{DistributionChannel} {DistributionChannelName}"/>
+                                </ComboBox>
                             </VBox>
                             <VBox width="33%" class="sapUiTinyMarginEnd" id="vbTPMID" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/ZZ1_CAMPANIAID_PCI/visible}">
                                 <Label text="TPM Id" class="sapUiTinyMarginBottom"/>
@@ -173,7 +220,7 @@
                                     value="{viewModel>/header/ZZ1_TPMID_PCI}"
                                     maxLength="20"
                                     width="95%"
-                                    placeholder="Ingrese ZZ1_TPMID_PCI"/>
+                                    placeholder="Ingrese TPM Id"/>
                             </VBox>
                             
                         </HBox>
@@ -205,6 +252,13 @@
             <!-- Toolbar con botones -->
             <OverflowToolbar class="sapUiResponsiveMargin">
                 <ToolbarSpacer/>
+                <Button
+                    id="btnDesglose"
+                    visible="false"
+                    text="Obten Desglose"
+                    icon="sap-icon://add"
+                    type="Emphasized"
+                    press="onDesglose"/>
                 <Button
                     id="btnCargaManual"
                     text="Carga Manual"
@@ -252,34 +306,34 @@
                                 </headerToolbar>-->
                                 <columns>
                                     <Column width="12em" id="ctbCMPGN" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/CMPGN_ID/visible}">
-                                        <Text text="CMPGN_ID"/>
+                                        <Text text="ID Compañia"/>
                                     </Column>
                                     <Column width="12em" id="ctbMATNR" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/MATNR/visible}">
-                                        <Text text="MATNR"/>
+                                        <Text text="Material"/>
                                     </Column>
                                     <Column width="12em" id="ctbMVGR1" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/MVGR1/visible}">
-                                        <Text text="MVGR1"/>
+                                        <Text text="Gpo. Mat."/>
                                     </Column>
                                     <Column width="12em" id="ctbPRODH1" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/PRODH1/visible}">
-                                        <Text text="PRODH1"/>
+                                        <Text text="Marca"/>
                                     </Column>
                                     <Column width="12em" id="ctbPRODH2" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/PRODH2/visible}">
-                                        <Text text="PRODH2"/>
+                                        <Text text="Extensión"/>
                                     </Column>
                                     <Column width="12em" id="ctbPRODH3" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/PRODH3/visible}">
-                                        <Text text="PRODH3"/>
+                                        <Text text="Tamaño"/>
                                     </Column>
                                     <Column width="12em" id="ctbCAMPID" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/ZZ1_CAMPANIAID_PCI/visible}">
-                                        <Text text="ZZ1_CAMPANIAID_PCI"/>
+                                        <Text text="ID Compañia PCI"/>
                                     </Column>
                                     <Column width="12em" id="ctbKFRST" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/KFRST/visible}">
-                                        <Text text="KFRST"/>
+                                        <Text text="Status Liberación"/>
                                     </Column>
                                     <Column width="12em" id="ctbKBETR" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/KBETR/visible}">
-                                        <Text text="KBETR"/>
+                                        <Text text="Imp. Desc."/>
                                     </Column>
                                     <Column width="12em" id="ctbWAERS" visible="{= ${configModel>/fieldConfig/${configModel>/selectedType}/WAERS/visible}">
-                                        <Text text="WAERS"/>
+                                        <Text text="Moneda"/>
                                     </Column>
                                 </columns>
                                 <items>
@@ -295,6 +349,100 @@
                                             <Text text="{viewModel>KFRST}"/>
                                             <Text text="{viewModel>KBETR}"/>
                                             <Text text="{viewModel>WAERS}"/>
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </smartTable:SmartTable>
+                    </content>
+            </Panel>
+            <Panel
+                    headerText="Desglose"
+                    expandable="true"
+                    expanded="false"
+                    width="auto"
+                    class="sapUiResponsiveMargin"
+                    id="pDesglose"
+                    visible="false">
+                    <content>
+                        <smartTable:SmartTable
+                                        id="smartTableDesglose"
+                                        tableType="ResponsiveTable"
+                                        useExportToExcel="true"
+                                        useVariantManagement="false"
+                                        useTablePersonalisation="true"
+                                        header="Listado de Documentos"
+                                        showRowCount="true"
+                                        enableAutoBinding="false"
+                                        class="sapUiResponsiveContentPadding">
+                            <Table
+                                id="tbDesglose"
+                                items="{desglose>/desglose}"
+                                
+                                alternateRowColors="true"
+                                showSeparators="All">
+                                
+                               <!-- <headerToolbar>
+                                    <Toolbar>
+                                        <Title text="Tabla de Productos"/>
+                                        <ToolbarSpacer/>
+                                        <Button
+                                            text="Agregar"
+                                            type="Emphasized"
+                                            press="onAddProduct"/>
+                                        <Button
+                                            text="Eliminar"
+                                            type="Negative"
+                                            press="onDeleteProduct"/>
+                                    </Toolbar>
+                                </headerToolbar>-->
+                                
+                                <columns>
+                                    <Column width="12%">
+                                        <Text text="CLIENTE"/>
+                                    </Column>
+                                    <Column width="10%">
+                                        <Text text="MARCA"/>
+                                    </Column>
+                                    <Column width="10%">
+                                        <Text text="EXTENSIÓN"/>
+                                    </Column>
+                                    <Column width="12%">
+                                        <Text text="MATERIAL"/>
+                                    </Column>
+                                    <Column width="10%">
+                                        <Text text="TAMAÑO"/>
+                                    </Column>
+                                    <Column width="12%">
+                                        <Text text="CATEGORÍA"/>
+                                    </Column>
+                                    <Column width="10%">
+                                        <Text text="VARIANTE"/>
+                                    </Column>
+                                    <Column width="15%">
+                                        <Text text="BASE DE CÁLCULO VENTA"/>
+                                    </Column>
+                                    <Column width="15%">
+                                        <Text text="MONTO APLICADO EN NOTA"/>
+                                    </Column>
+                                    <Column width="12%">
+                                        <Text text="IMPUESTO NOTA"/>
+                                    </Column>
+                                </columns>
+                                
+                                <items>
+                                    <ColumnListItem type="Active" press="onRowPress">
+                                        <cells>
+                                            <Text text="{desglose>kunnr}"/>
+                                            <Text text="{desglose>marca}"/>
+                                            <Text text="{desglose>extension}"/>
+                                            <Text text="{desglose>material}"/>
+                                            <Text text="{desglose>tamano}"/>
+                                            <Text text="{desglose>caterogoria}"/>
+                                            <Text text="{desglose>variante}"/>
+                                            <Text text="{path: 'desglose>base'}"/>
+                                            <Text text="{path: 'desglose>grossamount'}"/>
+                                            <Text text="{path: 'desglose>tax'}"/>
                                         </cells>
                                     </ColumnListItem>
                                 </items>

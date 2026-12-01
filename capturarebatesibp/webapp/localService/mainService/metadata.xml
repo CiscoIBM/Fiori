@@ -1,0 +1,538 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ODM',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.ODM.v1" Alias="SAP__ODM"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="cds_zsd_i_tpm_crm_02" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="getTPMType" sap:label="CDS Projection for ZSDD_I_TPM_CRM" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Language"/>
+                </Key>
+                <Property Name="Language" Type="Edm.String" Nullable="false" MaxLength="2" sap:label="Language Key"/>
+            </EntityType>
+            <EntityType Name="getClcubSetType" sap:label="Custom entity para cat. de clase de cubrimiento" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ZDE_CLAVESAP"/>
+                </Key>
+                <Property Name="ZDE_CLAVESAP" Type="Edm.String" Nullable="false" MaxLength="4"/>
+                <Property Name="ZDE_TIPOAPOYO" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ZDE_CODRUBRO" Type="Edm.String" MaxLength="2"/>
+                <Property Name="ZDE_RUBROGTN" Type="Edm.String" MaxLength="255"/>
+                <Property Name="ZDE_CODAPROB" Type="Edm.String" MaxLength="2"/>
+                <Property Name="ZDE_APROB" Type="Edm.String" MaxLength="255"/>
+            </EntityType>
+            <EntityType Name="getCustomerType" sap:label="CDS para Catálogo de Cliente" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Customer"/>
+                </Key>
+                <Property Name="Customer" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:label="Customer" sap:quickinfo="Customer Number"/>
+                <Property Name="CustomerName" Type="Edm.String" MaxLength="80" sap:label="Name of Customer"/>
+            </EntityType>
+            <EntityType Name="getMaterialType" sap:label="CDS para Catálogo de Sector" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Material"/>
+                </Key>
+                <Property Name="Material" Type="Edm.String" Nullable="false" MaxLength="8" sap:display-format="UpperCase" sap:label="Material" sap:quickinfo="Material Number"/>
+                <Property Name="MaterialName" Type="Edm.String" MaxLength="40" sap:label="Material Description"/>
+            </EntityType>
+            <EntityType Name="getMatGPType" sap:label="CDS para Catálogo de GPO MAT" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="MaterialGroup"/>
+                </Key>
+                <Property Name="MaterialGroup" Type="Edm.String" Nullable="false" MaxLength="9" sap:display-format="UpperCase" sap:label="Product Group"/>
+                <Property Name="MaterialGroupName" Type="Edm.String" MaxLength="20" sap:label="Product Group Desc." sap:quickinfo="Product Group Description"/>
+            </EntityType>
+            <EntityType Name="getProdhType" sap:label="CDS para Catálogo de Jerarquia Mat" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="p_level"/>
+                    <PropertyRef Name="ProductHierarchyNode"/>
+                </Key>
+                <Property Name="p_level" Type="Edm.String" Nullable="false" MaxLength="1" sap:display-format="NonNegative" sap:label="Level Number"/>
+                <Property Name="ProductHierarchyNode" Type="Edm.String" Nullable="false" MaxLength="18" sap:display-format="UpperCase" sap:label="Product Hierarchy"/>
+                <Property Name="RequestedLevel" Type="Edm.String" MaxLength="1" sap:display-format="NonNegative" sap:label="Level Number" sap:quickinfo="Number of the level in the product hierarchy"/>
+                <Property Name="HierarchySegment" Type="Edm.String" MaxLength="5"/>
+                <Property Name="ProductHierarchyNodeText" Type="Edm.String" MaxLength="40" sap:label="Description"/>
+                <NavigationProperty Name="Parameters" Relationship="cds_zsd_i_tpm_crm_02.assoc_2C6D4E4081EF89A27EC78599D835B751" FromRole="ToRole_assoc_2C6D4E4081EF89A27EC78599D835B751" ToRole="FromRole_assoc_2C6D4E4081EF89A27EC78599D835B751" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="getProdhParameters" sap:semantics="parameters" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="p_level"/>
+                </Key>
+                <Property Name="p_level" Type="Edm.String" Nullable="false" MaxLength="1" sap:display-format="NonNegative" sap:parameter="mandatory" sap:label="Level Number" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="Set" Relationship="cds_zsd_i_tpm_crm_02.assoc_2C6D4E4081EF89A27EC78599D835B751" FromRole="FromRole_assoc_2C6D4E4081EF89A27EC78599D835B751" ToRole="ToRole_assoc_2C6D4E4081EF89A27EC78599D835B751"/>
+            </EntityType>
+            <EntityType Name="getSecuenciaSetType" sap:label="Custom entity para catálogo de secuencia" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="p_condition"/>
+                    <PropertyRef Name="idtable"/>
+                </Key>
+                <Property Name="p_condition" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Condition Type"/>
+                <Property Name="idtable" Type="Edm.String" Nullable="false" MaxLength="30" sap:display-format="UpperCase" sap:label="Table" sap:quickinfo="Generated DDIC table for LIS, conditions, messages"/>
+                <Property Name="tabdesc" Type="Edm.String" MaxLength="100"/>
+                <NavigationProperty Name="Parameters" Relationship="cds_zsd_i_tpm_crm_02.assoc_B0D99C3D2F8E70D0BF2826D4D6A05D6F" FromRole="ToRole_assoc_B0D99C3D2F8E70D0BF2826D4D6A05D6F" ToRole="FromRole_assoc_B0D99C3D2F8E70D0BF2826D4D6A05D6F" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="getSecuenciaSetParameters" sap:semantics="parameters" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="p_condition"/>
+                </Key>
+                <Property Name="p_condition" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:parameter="mandatory" sap:label="Condition Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="Set" Relationship="cds_zsd_i_tpm_crm_02.assoc_B0D99C3D2F8E70D0BF2826D4D6A05D6F" FromRole="FromRole_assoc_B0D99C3D2F8E70D0BF2826D4D6A05D6F" ToRole="ToRole_assoc_B0D99C3D2F8E70D0BF2826D4D6A05D6F"/>
+            </EntityType>
+            <EntityType Name="getSalesOrgType" sap:label="CDS Para catálogo de Org. de ventas" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SalesOrganization"/>
+                </Key>
+                <Property Name="SalesOrganization" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Sales Organization"/>
+                <Property Name="SalesOrganizationName" Type="Edm.String" MaxLength="20" sap:label="Sales Organization Description"/>
+            </EntityType>
+            <EntityType Name="getSectorType" sap:label="CDS para Catálogo de Sector" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Division"/>
+                </Key>
+                <Property Name="Division" Type="Edm.String" Nullable="false" MaxLength="2" sap:display-format="UpperCase" sap:label="Division"/>
+                <Property Name="DivisionName" Type="Edm.String" MaxLength="20" sap:label="Division Description"/>
+            </EntityType>
+            <EntityType Name="getTCapturaSetType" sap:label="Custom entity para tipo de caputra" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ZDE_IDCAPTURA"/>
+                </Key>
+                <Property Name="ZDE_IDCAPTURA" Type="Edm.String" Nullable="false" MaxLength="2"/>
+                <Property Name="ZDE_DESC" Type="Edm.String" MaxLength="255"/>
+            </EntityType>
+            <EntityType Name="getDistChType" sap:label="CDS para Catálogo de Canal Dist." sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="DistributionChannel"/>
+                </Key>
+                <Property Name="DistributionChannel" Type="Edm.String" Nullable="false" MaxLength="2" sap:display-format="UpperCase" sap:label="Distribution Channel"/>
+                <Property Name="DistributionChannelName" Type="Edm.String" MaxLength="20" sap:label="Distribution Channel Description"/>
+            </EntityType>
+            <EntityType Name="getWaersType" sap:label="CDS para Catálogo de moneda" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="p_waers"/>
+                    <PropertyRef Name="Currency"/>
+                </Key>
+                <Property Name="p_waers" Type="Edm.String" Nullable="false" MaxLength="5" sap:display-format="UpperCase" sap:label="Currency" sap:semantics="currency-code"/>
+                <Property Name="Currency" Type="Edm.String" Nullable="false" MaxLength="5" sap:display-format="UpperCase" sap:label="Currency" sap:quickinfo="Currency Key" sap:semantics="currency-code"/>
+                <NavigationProperty Name="Parameters" Relationship="cds_zsd_i_tpm_crm_02.assoc_E80F6D2B4F6A4CC3079B49922ED40D87" FromRole="ToRole_assoc_E80F6D2B4F6A4CC3079B49922ED40D87" ToRole="FromRole_assoc_E80F6D2B4F6A4CC3079B49922ED40D87" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="getWaersParameters" sap:semantics="parameters" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="p_waers"/>
+                </Key>
+                <Property Name="p_waers" Type="Edm.String" Nullable="false" MaxLength="5" sap:display-format="UpperCase" sap:parameter="mandatory" sap:label="Currency" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="currency-code"/>
+                <NavigationProperty Name="Set" Relationship="cds_zsd_i_tpm_crm_02.assoc_E80F6D2B4F6A4CC3079B49922ED40D87" FromRole="FromRole_assoc_E80F6D2B4F6A4CC3079B49922ED40D87" ToRole="ToRole_assoc_E80F6D2B4F6A4CC3079B49922ED40D87"/>
+            </EntityType>
+            <ComplexType Name="ZSDD_I_TPM_CRM_OUT">
+                <Property Name="JsonRes" Type="Edm.String"/>
+                <Property Name="message" Type="Edm.String"/>
+                <Property Name="status" Type="Edm.String" MaxLength="1"/>
+            </ComplexType>
+            <Association Name="assoc_2C6D4E4081EF89A27EC78599D835B751" sap:content-version="1">
+                <End Type="cds_zsd_i_tpm_crm_02.getProdhParameters" Multiplicity="1" Role="FromRole_assoc_2C6D4E4081EF89A27EC78599D835B751"/>
+                <End Type="cds_zsd_i_tpm_crm_02.getProdhType" Multiplicity="*" Role="ToRole_assoc_2C6D4E4081EF89A27EC78599D835B751"/>
+            </Association>
+            <Association Name="assoc_E80F6D2B4F6A4CC3079B49922ED40D87" sap:content-version="1">
+                <End Type="cds_zsd_i_tpm_crm_02.getWaersParameters" Multiplicity="1" Role="FromRole_assoc_E80F6D2B4F6A4CC3079B49922ED40D87"/>
+                <End Type="cds_zsd_i_tpm_crm_02.getWaersType" Multiplicity="*" Role="ToRole_assoc_E80F6D2B4F6A4CC3079B49922ED40D87"/>
+            </Association>
+            <Association Name="assoc_B0D99C3D2F8E70D0BF2826D4D6A05D6F" sap:content-version="1">
+                <End Type="cds_zsd_i_tpm_crm_02.getSecuenciaSetParameters" Multiplicity="1" Role="FromRole_assoc_B0D99C3D2F8E70D0BF2826D4D6A05D6F"/>
+                <End Type="cds_zsd_i_tpm_crm_02.getSecuenciaSetType" Multiplicity="*" Role="ToRole_assoc_B0D99C3D2F8E70D0BF2826D4D6A05D6F"/>
+            </Association>
+            <EntityContainer Name="cds_zsd_i_tpm_crm_02_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="getTPM" EntityType="cds_zsd_i_tpm_crm_02.getTPMType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="getClcubSet" EntityType="cds_zsd_i_tpm_crm_02.getClcubSetType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="getCustomer" EntityType="cds_zsd_i_tpm_crm_02.getCustomerType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="getMaterial" EntityType="cds_zsd_i_tpm_crm_02.getMaterialType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="getMatGP" EntityType="cds_zsd_i_tpm_crm_02.getMatGPType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="getProdhSet" EntityType="cds_zsd_i_tpm_crm_02.getProdhType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="getProdh" EntityType="cds_zsd_i_tpm_crm_02.getProdhParameters" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="getSecuenciaSetSet" EntityType="cds_zsd_i_tpm_crm_02.getSecuenciaSetType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="getSecuenciaSet" EntityType="cds_zsd_i_tpm_crm_02.getSecuenciaSetParameters" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="getSalesOrg" EntityType="cds_zsd_i_tpm_crm_02.getSalesOrgType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="getSector" EntityType="cds_zsd_i_tpm_crm_02.getSectorType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="getTCapturaSet" EntityType="cds_zsd_i_tpm_crm_02.getTCapturaSetType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="getDistCh" EntityType="cds_zsd_i_tpm_crm_02.getDistChType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="getWaersSet" EntityType="cds_zsd_i_tpm_crm_02.getWaersType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="getWaers" EntityType="cds_zsd_i_tpm_crm_02.getWaersParameters" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <AssociationSet Name="assoc_B0D99C3D2F8E70D0BF2826D4D6A05D6F" Association="cds_zsd_i_tpm_crm_02.assoc_B0D99C3D2F8E70D0BF2826D4D6A05D6F" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="getSecuenciaSet" Role="FromRole_assoc_B0D99C3D2F8E70D0BF2826D4D6A05D6F"/>
+                    <End EntitySet="getSecuenciaSetSet" Role="ToRole_assoc_B0D99C3D2F8E70D0BF2826D4D6A05D6F"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_E80F6D2B4F6A4CC3079B49922ED40D87" Association="cds_zsd_i_tpm_crm_02.assoc_E80F6D2B4F6A4CC3079B49922ED40D87" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="getWaers" Role="FromRole_assoc_E80F6D2B4F6A4CC3079B49922ED40D87"/>
+                    <End EntitySet="getWaersSet" Role="ToRole_assoc_E80F6D2B4F6A4CC3079B49922ED40D87"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_2C6D4E4081EF89A27EC78599D835B751" Association="cds_zsd_i_tpm_crm_02.assoc_2C6D4E4081EF89A27EC78599D835B751" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="getProdh" Role="FromRole_assoc_2C6D4E4081EF89A27EC78599D835B751"/>
+                    <End EntitySet="getProdhSet" Role="ToRole_assoc_2C6D4E4081EF89A27EC78599D835B751"/>
+                </AssociationSet>
+                <FunctionImport Name="CalculateAmount" ReturnType="Collection(cds_zsd_i_tpm_crm_02.ZSDD_I_TPM_CRM_OUT)" m:HttpMethod="POST">
+                    <Parameter Name="JsonReq" Type="Edm.String" Mode="In" Nullable="true" sap:label="JSON Array of Documents"/>
+                </FunctionImport>
+                <FunctionImport Name="ProcessBatchTPM" ReturnType="Collection(cds_zsd_i_tpm_crm_02.ZSDD_I_TPM_CRM_OUT)" m:HttpMethod="POST">
+                    <Parameter Name="JsonReq" Type="Edm.String" Mode="In" Nullable="true" sap:label="JSON Array of Documents"/>
+                </FunctionImport>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <Annotations Target="cds_zsd_i_tpm_crm_02.cds_zsd_i_tpm_crm_02_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+            </Annotations>
+            <Annotations Target="cds_zsd_i_tpm_crm_02.cds_zsd_i_tpm_crm_02_Entities/getClcubSet" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zsd_i_tpm_crm_02.cds_zsd_i_tpm_crm_02_Entities/getCustomer" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zsd_i_tpm_crm_02.cds_zsd_i_tpm_crm_02_Entities/getDistCh" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zsd_i_tpm_crm_02.cds_zsd_i_tpm_crm_02_Entities/getMatGP" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zsd_i_tpm_crm_02.cds_zsd_i_tpm_crm_02_Entities/getMaterial" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zsd_i_tpm_crm_02.cds_zsd_i_tpm_crm_02_Entities/getProdhSet" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zsd_i_tpm_crm_02.cds_zsd_i_tpm_crm_02_Entities/getSalesOrg" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zsd_i_tpm_crm_02.cds_zsd_i_tpm_crm_02_Entities/getSector" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zsd_i_tpm_crm_02.cds_zsd_i_tpm_crm_02_Entities/getSecuenciaSetSet" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zsd_i_tpm_crm_02.cds_zsd_i_tpm_crm_02_Entities/getTCapturaSet" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zsd_i_tpm_crm_02.cds_zsd_i_tpm_crm_02_Entities/getTPM" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zsd_i_tpm_crm_02.cds_zsd_i_tpm_crm_02_Entities/getWaersSet" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.DeleteRestrictions">
+                    <Record>
+                        <PropertyValue Property="Deletable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.InsertRestrictions">
+                    <Record>
+                        <PropertyValue Property="Insertable" Bool="false"/>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.UpdateRestrictions">
+                    <Record>
+                        <PropertyValue Property="Updatable" Bool="false"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zsd_i_tpm_crm_02.cds_zsd_i_tpm_crm_02_Entities/getProdh" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonFilterableProperties">
+                            <Collection>
+                                <PropertyPath>p_level</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="Parameters"/>
+                                    <PropertyValue Property="FilterRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Filterable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>p_level</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zsd_i_tpm_crm_02.cds_zsd_i_tpm_crm_02_Entities/getSecuenciaSet" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonFilterableProperties">
+                            <Collection>
+                                <PropertyPath>p_condition</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="Parameters"/>
+                                    <PropertyValue Property="FilterRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Filterable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>p_condition</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zsd_i_tpm_crm_02.cds_zsd_i_tpm_crm_02_Entities/getWaers" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonFilterableProperties">
+                            <Collection>
+                                <PropertyPath>p_waers</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="Parameters"/>
+                                    <PropertyValue Property="FilterRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Filterable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>p_waers</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zsd_i_tpm_crm_02.cds_zsd_i_tpm_crm_02_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Org.OData.Capabilities.V1.BatchSupport">
+                    <Record Type="Org.OData.Capabilities.V1.BatchSupportType">
+                        <PropertyValue Property="ReferencesAcrossChangeSetsSupported" Bool="true"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <atom:link rel="self" href="/sap/opu/odata/sap/ZSD_I_TPM_CRM_02/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="/sap/opu/odata/sap/ZSD_I_TPM_CRM_02/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

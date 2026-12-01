@@ -5,8 +5,10 @@ sap.ui.define([
     "sap/m/MessageToast",
     "sap/ui/core/Fragment",
     "sap/ui/export/Spreadsheet",
-    "sap/ui/export/library"
-], (Controller, JSONModel, MessageBox, MessageToast, Fragment, Spreadsheet, exportLibrary) => {
+    "sap/ui/export/library",
+    "sap/ui/model/Filter",
+  "sap/ui/model/FilterOperator"
+], (Controller, JSONModel, MessageBox, MessageToast, Fragment, Spreadsheet, exportLibrary, Filter, FilterOperator) => {
     "use strict";
     var EdmType = exportLibrary.EdmType;
     return Controller.extend("com.alen.sd.capturarebatestpm.controller.InitialView", {
@@ -29,6 +31,19 @@ sap.ui.define([
             /*var oConfigModel = new JSONModel();
             oConfigModel.loadData("../model/fieldConfig.json");
             this.getView().setModel(oConfigModel, "configModel");*/
+
+            var oCombo = this.byId("inputKUNNR");
+
+            // El filtrado lo hace el backend
+            oCombo.setFilterFunction(function () { return true; });
+
+            // Evento nativo del DOM (burbujea desde el <input> interno)
+            oCombo.attachBrowserEvent("input", function (oEvent) {
+                this._onCustomerType(oCombo, (oEvent.target.value || "").trim());
+            }.bind(this));
+
+
+
         },
         onVigenciaChange: function (oEvent) {
             var oSelectedItem = oEvent.getParameter("selectedItem");
@@ -39,15 +54,11 @@ sap.ui.define([
             this._calculateDates(sKey);
         },
         _calculateDates: function (sPeriodo) {
-            var oModel = this.getView().getModel();
             var oDateFromElem = this.byId("dpDateFrom");
-            var oDateToElem = this.byId("dpDateTo");
-            // Si es libre, limpiar las fechas
+            var oDateToElem   = this.byId("dpDateTo");
+
+            // ── Modo LIBRE: el usuario ingresa las fechas manualmente ──────────────
             if (sPeriodo === "LIBRE") {
-                //oModel.setProperty("/dateFrom", null);
-                //oModel.setProperty("/dateTo", null);
-                //var oDateFrom = this.byId("dpDateFrom");
-                //var oDateTo = this.byId("dpDateTo");
                 if (oDateFromElem) {
                     oDateFromElem.setEnabled(true);
                     oDateFromElem.setEditable(true);
@@ -58,54 +69,66 @@ sap.ui.define([
                 }
                 MessageToast.show("Ingrese las fechas manualmente");
                 return;
-            } else {
-               if (oDateFromElem) {
-                    oDateFromElem.setEnabled(false);
-                    oDateFromElem.setEditable(false);
-                }
-                if (oDateToElem) {
-                    oDateToElem.setEnabled(false);
-                    oDateToElem.setEditable(false);
-                } 
             }
-            // Fecha de inicio: primer día del mes actual
+
+            // ── Resto de periodos: deshabilitar edición manual ─────────────────────
+            if (oDateFromElem) {
+                oDateFromElem.setEnabled(false);
+                oDateFromElem.setEditable(false);
+            }
+            if (oDateToElem) {
+                oDateToElem.setEnabled(false);
+                oDateToElem.setEditable(false);
+            }
+
+            // ── Fecha de inicio: DÍA ACTUAL (no primer día del mes) ───────────────
             var oDateFrom = new Date();
-            oDateFrom.setDate(1);
-            oDateFrom.setHours(0, 0, 0, 0);
-            // Fecha de fin según el periodo
+            oDateFrom.setHours(0, 0, 0, 0); // Limpiar horas
+
+            // ── Fecha de fin según el periodo ──────────────────────────────────────
             var oDateTo = new Date(oDateFrom);
+
             switch (sPeriodo) {
                 case "MENSUAL":
-                    // +1 mes
-                    oDateTo.setMonth(oDateTo.getMonth() + 1);
+                    // Día actual + 1 mes, retroceder 1 día
+                    //oDateTo.setMonth(oDateTo.getMonth() + 1);
+                    //oDateTo.setDate(oDateTo.getDate() - 1);
+                    oDateTo.setMonth(oDateTo.getMonth() + 1, 0);
                     break;
+
                 case "BIMESTRAL":
-                    // +2 meses
+                    // Día actual + 2 meses, retroceder 1 día
                     oDateTo.setMonth(oDateTo.getMonth() + 2);
+                    oDateTo.setDate(oDateTo.getDate() - 1);
                     break;
+
                 case "TRIMESTRAL":
-                    // +3 meses
+                    // Día actual + 3 meses, retroceder 1 día
                     oDateTo.setMonth(oDateTo.getMonth() + 3);
+                    oDateTo.setDate(oDateTo.getDate() - 1);
                     break;
+
                 case "SEMESTRAL":
-                    // +6 meses
+                    // Día actual + 6 meses, retroceder 1 día
                     oDateTo.setMonth(oDateTo.getMonth() + 6);
+                    oDateTo.setDate(oDateTo.getDate() - 1);
                     break;
+
                 case "ANUAL":
-                    // +12 meses
+                    // Día actual + 12 meses, retroceder 1 día
                     oDateTo.setMonth(oDateTo.getMonth() + 12);
+                    oDateTo.setDate(oDateTo.getDate() - 1);
                     break;
+
                 default:
                     MessageToast.show("Periodo no válido");
                     return;
             }
-            // Último día del mes calculado
-            oDateTo.setDate(0);
-            // Actualizar el modelo
-            //oModel.setProperty("/dateFrom", this._formatDateToString(oDateFrom));
-            //oModel.setProperty("/dateTo", this._formatDateToString(oDateTo));
+
+            // ── Actualizar los DatePicker ──────────────────────────────────────────
             oDateFromElem.setDateValue(oDateFrom);
             oDateToElem.setDateValue(oDateTo);
+
             MessageToast.show("Fechas calculadas automáticamente");
         },
         onTipoCondicionChange: function (oEvent) {
@@ -113,7 +136,97 @@ sap.ui.define([
             if (oSelectedItem) {
                 var sTipoCondicion = oSelectedItem.getKey();
                 this.getView().getModel("viewModel").setProperty("/header/ZDE_CLAVESAP", sTipoCondicion);
+                this.getView().byId("cbTipoCondicion").setValueState(sap.ui.core.ValueState.None);
                 // Abrir popup con lista desplegable
+                this._openCondicionPopup(sTipoCondicion);
+            }
+        },
+
+        onTipoCapturaChange: function (oEvent){
+            var oSelectedItem = oEvent.getParameter("selectedItem").getKey();
+            if (oSelectedItem == '01' || oSelectedItem == '02') {
+                this.getView().byId("hbPEP").setVisible(false);
+                this.getView().byId("pDesglose").setVisible(false);
+                this.getView().byId("btnDesglose").setVisible(false);
+            }else if (oSelectedItem == '03') {
+                this.getView().byId("hbPEP").setVisible(true);
+                this.getView().byId("pDesglose").setVisible(true);
+                this.getView().byId("btnDesglose").setVisible(true);
+            }
+        },
+
+        onDesglose: function (){
+            var oViewModel = this.getView().getModel("viewModel");
+            var aDetalle = oViewModel.getProperty("/detalle");
+            
+            if (aDetalle.length === 0) {
+                MessageBox.error("No hay datos de detalle para enviar");
+                return;
+            }
+
+            var lv_DATEFROM =   this.byId("dpDateFrom").getValue();
+            var lv_DATETO =  this.byId("dpDateTo").getValue();
+            var lv_kunnr = this.byId("inputKUNNR").getSelectedKey();
+            var aBatchDocuments = aDetalle.map(function (oDoc) {
+                return { 
+                    KUNNR: lv_kunnr,
+                    MVGR1: oDoc.MVGR1,
+                    PRHEND: oDoc.PRODH1 + oDoc.PRODH2 + oDoc.PRODH3,
+                    KBETR: oDoc.KBETR,
+                    DATEFROM:  lv_DATEFROM,
+                    DATETO:  lv_DATETO
+                };
+            });
+
+            var JsonReq = JSON.stringify( aBatchDocuments);
+            
+            this.getView().setBusy(true);
+            // Obtener el modelo OData
+            var oModel = this.getView().getModel();
+            // Realizar POST
+            oModel.callFunction("/CalculateAmount", {
+                method: "POST",
+                urlParameters: {
+                    JsonReq: JsonReq
+                },
+                success: function (oData, response) {
+                    this.getView().setBusy(false);
+                    //console.log(oData);
+                    const oDesglose = (oData.results || []).map((oResult) =>
+                        JSON.parse(oResult.JsonRes)
+                    );
+
+                    const oDesgloseModel = new sap.ui.model.json.JSONModel({
+                        desglose: oDesglose
+                    });
+
+                    this.getView().setModel(oDesgloseModel, "desglose");
+
+                    //console.log(this.getView().getModel('desglose'));
+                }.bind(this),
+                error: function (oError) {
+                    this.getView().setBusy(false);
+                    var sErrorMsg = "Error al enviar los datos";
+                    try {
+                        var oErrorResponse = JSON.parse(oError.responseText);
+                        if (oErrorResponse.error && oErrorResponse.error.message) {
+                            sErrorMsg = oErrorResponse.error.message.value;
+                        }
+                    } catch (e) {
+                        sErrorMsg = oError.message || sErrorMsg;
+                    }
+                    MessageBox.error(sErrorMsg);
+                }.bind(this)
+            });
+        },
+
+        onValueHelpCondicion: function () {
+            var sTipoCondicion = this.getView().getModel("viewModel").getProperty("/header/ZDE_CLAVESAP");
+            if (!sTipoCondicion) {
+                this.getView().byId("cbTipoCondicion").setValueState(sap.ui.core.ValueState.Error);
+                MessageBox.error("Debe seleccionar un tipo de apoyo");
+            }else {
+                this.getView().byId("cbTipoCondicion").setValueState(sap.ui.core.ValueState.None);
                 this._openCondicionPopup(sTipoCondicion);
             }
         },
@@ -177,6 +290,26 @@ sap.ui.define([
                 return;
             }
             oConfigModel.setProperty("/selectedType", sType);
+            if (this.byId("cbTipoCap").getSelectedKey() === '03') {
+                switch (sType) {
+                    case 'A602':
+                        this.getView().byId("pDesglose").setVisible(false);
+                        this.getView().byId("btnDesglose").setVisible(false);
+                        break;
+                    case 'A612':
+                        this.getView().byId("pDesglose").setVisible(false);
+                        this.getView().byId("btnDesglose").setVisible(false);
+                        break;
+                    case 'A622':
+                        this.getView().byId("pDesglose").setVisible(false);
+                        this.getView().byId("btnDesglose").setVisible(false);
+                        break;
+                    default:
+                        this.getView().byId("pDesglose").setVisible(true);
+                        this.getView().byId("btnDesglose").setVisible(true);
+                }
+            }
+
             this.byId("vbHIENR").setVisible(oFieldConfig.HIENR.visible);
             this.byId("vbKUNNR").setVisible(oFieldConfig.KUNNR.visible);
             this.byId("vbSPART").setVisible(oFieldConfig.SPART.visible);
@@ -233,6 +366,29 @@ sap.ui.define([
                         KFRST: ""
                     });
                     oDialog.setModel(oTempModel, "tempModel");
+
+                    //Combo Materiales
+                    var oComboMat = this.byId("inpMATNR" );
+
+                    // El filtrado lo hace el backend
+                    oComboMat.setFilterFunction(function () { return true; });
+
+                    // Evento nativo del DOM (burbujea desde el <input> interno)
+                    oComboMat.attachBrowserEvent("input", function (oEvent) {
+                        this._onMaterialType(oComboMat, (oEvent.target.value || "").trim());
+                    }.bind(this));
+
+                    //Combo Grupo Materiales
+                    var oComboMatG = this.byId("inpMVGR1" );
+
+                    // El filtrado lo hace el backend
+                    oComboMatG.setFilterFunction(function () { return true; });
+
+                    // Evento nativo del DOM (burbujea desde el <input> interno)
+                    oComboMatG.attachBrowserEvent("input", function (oEvent) {
+                        this._onMaterialGType(oComboMatG, (oEvent.target.value || "").trim());
+                    }.bind(this));
+
                     this._oCargaManualDialog.open();
                 }.bind(this));
             } else {
@@ -259,31 +415,50 @@ sap.ui.define([
                 });
                 this._oCargaManualDialog.open();
             }
+
+
+            
         },
         onAgregarManual: function () {
             var oTempModel = this._oCargaManualDialog.getModel("tempModel");
+            var lv_waers = this.byId("inpWAERS").getValue();
+            var oModel = this.getView().getModel();
             
+            if(lv_waers === '%'){
+                var oData = oTempModel.getData();
 
-            var oData = oTempModel.getData();
-            // Validar que todos los campos estén llenos
-            /*var bValid = true;
-            for (var key in oData) {
-                if (!oData[key]) {
-                    bValid = false;
-                    break;
-                }
+                // Agregar a la tabla
+                var oViewModel = this.getView().getModel("viewModel");
+                var aDetalle = oViewModel.getProperty("/detalle");
+                aDetalle.push(Object.assign({}, oData));
+                oViewModel.setProperty("/detalle", aDetalle);
+                MessageToast.show("Registro agregado correctamente");
+                this._oCargaManualDialog.close();
+            }else{
+
+                oModel.read("/getWaers('" + lv_waers + "')/Set", {
+                    success: function (oData) {
+
+                        var oData = oTempModel.getData();
+
+                        // Agregar a la tabla
+                        var oViewModel = this.getView().getModel("viewModel");
+                        var aDetalle = oViewModel.getProperty("/detalle");
+                        aDetalle.push(Object.assign({}, oData));
+                        oViewModel.setProperty("/detalle", aDetalle);
+                        MessageToast.show("Registro agregado correctamente");
+                        this._oCargaManualDialog.close();
+
+                    }.bind(this),
+
+                    error: function (oError) {
+                        sap.m.MessageBox.error(
+                            "No se encontró la moneda"
+                        );
+
+                    }.bind(this)
+                });
             }
-            if (!bValid) {
-                MessageBox.error("Por favor complete todos los campos obligatorios.");
-                return;
-            }*/
-            // Agregar a la tabla
-            var oViewModel = this.getView().getModel("viewModel");
-            var aDetalle = oViewModel.getProperty("/detalle");
-            aDetalle.push(Object.assign({}, oData));
-            oViewModel.setProperty("/detalle", aDetalle);
-            MessageToast.show("Registro agregado correctamente");
-            this._oCargaManualDialog.close();
         },
         onCancelarCargaManual: function () {
             this._oCargaManualDialog.close();
@@ -377,6 +552,16 @@ sap.ui.define([
                     label: 'KFRST',
                     property: 'KFRST',
                     type: EdmType.String
+                },
+                {
+                    label: 'KBETR',
+                    property: 'KBETR',
+                    type: EdmType.String
+                },
+                {
+                    label: 'WAERS',
+                    property: 'WAERS',
+                    type: EdmType.String
                 }
             ];
             // Datos de ejemplo (template)
@@ -397,7 +582,9 @@ sap.ui.define([
                     PRODH2: '000000000000000002',
                     PRODH3: '000000000000000003',
                     ZZ1_CAMPANIAID_PCI: 'CAMPID001',
-                    KFRST: 'KFRST001'
+                    KFRST: 'KFRST001',
+                    KBETR: '20.00',
+                    WAERS: 'MXN'
                 },
                 {
                     // Campos de Cabecera
@@ -415,7 +602,9 @@ sap.ui.define([
                     PRODH2: '000000000000000005',
                     PRODH3: '000000000000000006',
                     ZZ1_CAMPANIAID_PCI: 'CAMPID002',
-                    KFRST: 'KFRST002'
+                    KFRST: 'KFRST002',
+                    KBETR: '20.00',
+                    WAERS: 'MXN'
                 },
                 {
                     // Campos de Cabecera
@@ -433,7 +622,9 @@ sap.ui.define([
                     PRODH2: '000000000000000008',
                     PRODH3: '000000000000000009',
                     ZZ1_CAMPANIAID_PCI: 'CAMPID003',
-                    KFRST: 'KFRST003'
+                    KFRST: 'KFRST003',
+                    KBETR: '20.00',
+                    WAERS: 'MXN'
                 }
             ];
             var oSettings = {
@@ -507,7 +698,9 @@ sap.ui.define([
                 "PRODH2": -1,
                 "PRODH3": -1,
                 "ZZ1_CAMPANIAID_PCI": -1,
-                "KFRST": -1
+                "KFRST": -1,
+                "KBETR": -1,
+                "WAERS": -1
             };
             // Encontrar índices de las columnas
             headers.forEach(function (header, index) {
@@ -548,7 +741,7 @@ sap.ui.define([
                     continue;
                 }
                 var detalleItem = {
-                    ZDE_IDCAPTURA: this.byId("cbTipoSolicitud").getSelectedKey(),
+                    ZDE_IDCAPTURA: this.byId("cbTipoCap").getSelectedKey(),
                     DATEFROM: this.byId("dpDateFrom").getValue(),
                     DATETO: this.byId("dpDateTo").getValue(),
                     TCOND: this.byId("cbTipoCondicion").getSelectedKey(),
@@ -566,7 +759,9 @@ sap.ui.define([
                     PRODH2: this._convertToString(row[expectedHeaders.PRODH2]),
                     PRODH3: this._convertToString(row[expectedHeaders.PRODH3]),
                     ZZ1_CAMPANIAID_PCI: this._convertToString(row[expectedHeaders.ZZ1_CAMPANIAID_PCI]),
-                    KFRST: this._convertToString(row[expectedHeaders.KFRST])
+                    KFRST: this._convertToString(row[expectedHeaders.KFRST]),
+                    KBETR: this._convertToString(row[expectedHeaders.KBETR]),
+                    WAERS: this._convertToString(row[expectedHeaders.WAERS])
                 };
                 aDetalle.push(detalleItem);
             }
@@ -600,86 +795,152 @@ sap.ui.define([
             var oViewModel = this.getView().getModel("viewModel");
             //var oHeader = oViewModel.getProperty("/header");
             var aDetalle = oViewModel.getProperty("/detalle");
+            //var aDesglose = this.getView().getModel('desglose').getProperty("/desglose");
             // Validar que haya datos de detalle
-            if (aDetalle.length === 0) {
-                MessageBox.error("No hay datos de detalle para enviar");
-                return;
-            }
-            // Validar campos de cabecera
-            /*var bHeaderValid = true;
-            for (var key in oHeader) {
-                if (!oHeader[key]) {
-                    bHeaderValid = false;
-                    break;
-                }
-            }
-            if (!bHeaderValid) {
-                MessageBox.error("Por favor complete todos los campos de cabecera");
-                return;
-            }*/
-            // Validar campos de detalle
-            /*var bDetalleValid = true;
-            for (var i = 0; i < aDetalle.length; i++) {
-                var item = aDetalle[i];
-                for (var field in item) {
-                    if (!item[field]) {
-                        bDetalleValid = false;
-                        break;
-                    }
-                }
-                if (!bDetalleValid) {
-                    break;
-                }
-            }
-            if (!bDetalleValid) {
-                MessageBox.error("Todos los campos deben estar completos. Revise la fila " + (i + 1));
-                return;
-            }*/
 
-           /* oTempModel.setProperty("/ZDE_IDCAPTURA", this.byId("cbTipoSolicitud").getSelectedKey());
-            oTempModel.setProperty("/DATEFROM", this.byId("dpDateFrom").getValue());
-            oTempModel.setProperty("/DATETO", this.byId("dpDateTo").getValue());
-            oTempModel.setProperty("/TCOND", this.byId("cbTipoCondicion").getSelectedKey());
-            oTempModel.setProperty("/NAPP", this.byId("inputCondicionSeleccionada").getValue());]*/
+            if (this.byId("cbTipoCap").getSelectedKey() === '03') {
+                
+                switch (this.byId("inputCondicionSeleccionada").getValue().substring(4,0)) {
+                    case 'A602':
+                    case 'A612':
+                    case 'A622':
+                        if (aDetalle.length === 0) {
+                            MessageBox.error("No hay datos de detalle para enviar");
+                            return;
+                        }
+                        break;
+                    default:
+                        var aDesglose = this.getView().getModel('desglose').getProperty("/desglose");
+                        if (aDesglose.length === 0) {
+                            MessageBox.error("No hay datos de desglose para enviar");
+                            return;
+                        }    
+                }
+            }else {
+                if (aDetalle.length === 0) {
+                    MessageBox.error("No hay datos de detalle para enviar");
+                    return;
+                }
+            }
 
             var lv_ZDE_IDCAPTURA = this.byId("cbTipoCap").getSelectedKey();
             var lv_DATEFROM =   this.byId("dpDateFrom").getValue();
             var lv_DATETO =  this.byId("dpDateTo").getValue();
             var lv_TCOND = this.byId("cbTipoCondicion").getSelectedKey();
             var lv_NAPP = this.byId("inputCondicionSeleccionada").getValue();
+            var lv_auart = this.byId("inputAUART").getValue();
+            var lv_augru = this.byId("inputAUGRU").getValue();
+            var lv_PSPNR = this.byId("inputPSPNR").getValue();
 
             var lv_HIENR = this.byId("inputHIENR").getValue();
-            var lv_KUNNR = this.byId("inputKUNNR").getValue();
-            var lv_SPART = this.byId("inputSPART").getValue();
-            var lv_VKORG = this.byId("inputVKORG").getValue();
-            var lv_VTWEG = this.byId("inputVTWEG").getValue();
+            var lv_KUNNR = this.byId("inputKUNNR").getSelectedKey();
+            var lv_SPART = this.byId("inputSPART").getSelectedKey();
+            var lv_VKORG = this.byId("inputVKORG").getSelectedKey();
+            var lv_VTWEG = this.byId("inputVTWEG").getSelectedKey();
             var lv_TPMID = this.byId("inputZZ1_TPMID_PCI").getValue();
-            // Preparar payload
+
+            if (!this._validateRequiredFields(lv_NAPP.substring(0,4) )) {
+                return; // Hay campos vacíos → se detiene
+            }
+
+            if (this.byId("cbTipoCap").getSelectedKey() === '03') {
+                switch (this.byId("inputCondicionSeleccionada").getValue().substring(4,0)) {
+                    case 'A602':
+                    case 'A612':
+                    case 'A622':
+                        // Preparar payload
+                        var aBatchDocuments = aDetalle.map(function (oDoc) {
+                                return {
+                                        ZDE_IDCAPTURA: lv_ZDE_IDCAPTURA,
+                                        DATEFROM:  lv_DATEFROM,
+                                        DATETO:  lv_DATETO,
+                                        TCOND: lv_TCOND,
+                                        NAPP: lv_NAPP,
+                                        AUGRU: lv_augru,
+                                        AUART: lv_auart,
+                                        PSPNR: lv_PSPNR,
+                                        HIENR: lv_HIENR,
+                                        KUNNR: lv_KUNNR,
+                                        SPART: lv_SPART,
+                                        VKORG: lv_VKORG,
+                                        VTWEG: lv_VTWEG,
+                                        ZZ1_TPMID_PCI: lv_TPMID,
+                                        //CMPGN_ID: oDoc.CMPGN_ID,
+                                        MATNR: oDoc.material,
+                                        MVGR1: oDoc.variante,
+                                        PRODH1: oDoc.marca,
+                                        PRODH2: oDoc.extension,
+                                        PRODH3: oDoc.tamano,
+                                        //ZZ1_CAMPANIAID_PCI: oDoc.ZZ1_CAMPANIAID_PCI,
+                                        //KFRST: oDoc.KFRST,
+                                        KBETR: oDoc.grossamount,
+                                        //WAERS: oDoc.WAERS
+                                    };
+                                });
+                        break;
+                    default:
+                        var aBatchDocuments = aDesglose.map(function (oDoc) {
+                                return {
+                                        ZDE_IDCAPTURA: lv_ZDE_IDCAPTURA,
+                                        DATEFROM:  lv_DATEFROM,
+                                        DATETO:  lv_DATETO,
+                                        TCOND: lv_TCOND,
+                                        NAPP: lv_NAPP,
+                                        AUGRU: lv_augru,
+                                        AUART: lv_auart,
+                                        PSPNR: lv_PSPNR,
+                                        HIENR: lv_HIENR,
+                                        KUNNR: lv_KUNNR,
+                                        SPART: lv_SPART,
+                                        VKORG: lv_VKORG,
+                                        VTWEG: lv_VTWEG,
+                                        ZZ1_TPMID_PCI: lv_TPMID,
+                                        CMPGN_ID: oDoc.CMPGN_ID,
+                                        MATNR: oDoc.MATNR,
+                                        MVGR1: oDoc.MVGR1,
+                                        PRODH1: oDoc.PRODH1,
+                                        PRODH2: oDoc.PRODH2,
+                                        PRODH3: oDoc.PRODH3,
+                                        ZZ1_CAMPANIAID_PCI: oDoc.ZZ1_CAMPANIAID_PCI,
+                                        KFRST: oDoc.KFRST,
+                                        KBETR: oDoc.KBETR,
+                                        WAERS: oDoc.WAERS
+                                    };
+                                });   
+                }
+            }else {
+                // Preparar payload
            var aBatchDocuments = aDetalle.map(function (oDoc) {
                 return {
-                    ZDE_IDCAPTURA: lv_ZDE_IDCAPTURA,
-                    DATEFROM:  lv_DATEFROM,
-                    DATETO:  lv_DATETO,
-                    TCOND: lv_TCOND,
-                    NAPP: lv_NAPP,
-                    HIENR: lv_HIENR,
-                    KUNNR: lv_KUNNR,
-                    SPART: lv_SPART,
-                    VKORG: lv_VKORG,
-                    VTWEG: lv_VTWEG,
-                    ZZ1_TPMID_PCI: lv_TPMID,
-                    CMPGN_ID: oDoc.CMPGN_ID,
-                    MATNR: oDoc.MATNR,
-                    MVGR1: oDoc.MVGR1,
-                    PRODH1: oDoc.PRODH1,
-                    PRODH2: oDoc.PRODH2,
-                    PRODH3: oDoc.PRODH3,
-                    ZZ1_CAMPANIAID_PCI: oDoc.ZZ1_CAMPANIAID_PCI,
-                    KFRST: oDoc.KFRST,
-                    KBETR: oDoc.KBETR,
-                    WAERS: oDoc.WAERS
-                };
-            });
+                        ZDE_IDCAPTURA: lv_ZDE_IDCAPTURA,
+                        DATEFROM:  lv_DATEFROM,
+                        DATETO:  lv_DATETO,
+                        TCOND: lv_TCOND,
+                        NAPP: lv_NAPP,
+                        AUGRU: lv_augru,
+                        AUART: lv_auart,
+                        PSPNR: lv_PSPNR,
+                        HIENR: lv_HIENR,
+                        KUNNR: lv_KUNNR,
+                        SPART: lv_SPART,
+                        VKORG: lv_VKORG,
+                        VTWEG: lv_VTWEG,
+                        ZZ1_TPMID_PCI: lv_TPMID,
+                        CMPGN_ID: oDoc.CMPGN_ID,
+                        MATNR: oDoc.MATNR,
+                        MVGR1: oDoc.MVGR1,
+                        PRODH1: oDoc.PRODH1,
+                        PRODH2: oDoc.PRODH2,
+                        PRODH3: oDoc.PRODH3,
+                        ZZ1_CAMPANIAID_PCI: oDoc.ZZ1_CAMPANIAID_PCI,
+                        KFRST: oDoc.KFRST,
+                        KBETR: oDoc.KBETR,
+                        WAERS: oDoc.WAERS
+                    };
+                });
+            }
+
+            
             //var oPayload = {
              var JsonReq = JSON.stringify( aBatchDocuments);
             //};
@@ -781,7 +1042,266 @@ sap.ui.define([
             aDetalle.splice(iIndex, 1);
             oViewModel.setProperty("/detalle", aDetalle);
             MessageToast.show("Registro eliminado");
+        },
+
+        _validateRequiredFields: function (sType) {
+            var oConfigModel = this.getView().getModel("configModel");
+            //var sType        = oConfigModel.getProperty("/selectedType");
+            var oFieldConfig = oConfigModel.getProperty("/fieldConfig/" + sType);
+
+            if (!oFieldConfig) {
+                console.error("No existe configuración para el tipo: " + sType);
+                return false;
+            }
+
+            var aFieldMap = [
+                { configKey: "HIENR",            controlId: "inputHIENR",          label: "Jerarquía clien. 01"  },
+                { configKey: "KUNNR",            controlId: "inputKUNNR",          label: "Solicitante"           },
+                { configKey: "SPART",            controlId: "inputSPART",          label: "Sector"                },
+                { configKey: "VKORG",            controlId: "inputVKORG",          label: "Organización ventas"   },
+                { configKey: "VTWEG",            controlId: "inputVTWEG",          label: "Canal distribución"    },
+                { configKey: "ZZ1_TPMID_PCI",    controlId: "inputZZ1_TPMID_PCI",  label: "TPM Id"               }
+            ];
+
+            // ── Validación de campos del Panel "Campos de entrada" ─────────────────
+            // Estos son fijos, siempre requeridos independientemente del tipo
+            var aFixedFields = [
+                { controlId: "cbTipoCap",       label: "Tipo captura"     },
+                { controlId: "cbVigencia",      label: "Vigencia"         },
+                { controlId: "dpDateFrom",      label: "Fecha inicio"     },
+                { controlId: "dpDateTo",        label: "Fecha fin"        },
+                { controlId: "cbTipoCondicion", label: "Tipo de Apoyo"    }
+            ];
+
+            var bValid       = true;
+            var aEmptyFields = [];
+
+            // ── Validar campos fijos ───────────────────────────────────────────────
+            aFixedFields.forEach(function (oField) {
+                var oControl = this.byId(oField.controlId);
+                if (!oControl) {
+                    console.warn("Control no encontrado:", oField.controlId);
+                    return;
+                }
+
+                var bEmpty = this._isControlEmpty(oControl);
+
+                if (bEmpty) {
+                    bValid = false;
+                    aEmptyFields.push(oField.label);
+                    if (typeof oControl.setValueState === "function") {
+                        oControl.setValueState(sap.ui.core.ValueState.Error);
+                        oControl.setValueStateText("El campo \"" + oField.label + "\" es obligatorio.");
+                    }
+                } else {
+                    if (typeof oControl.setValueState === "function") {
+                        oControl.setValueState(sap.ui.core.ValueState.None);
+                        oControl.setValueStateText("");
+                    }
+                }
+            }.bind(this));
+
+            // ── Validar campos dinámicos según fieldConfig + sType ─────────────────
+            aFieldMap.forEach(function (oField) {
+                var oFieldCfg = oFieldConfig[oField.configKey];
+
+                // Limpiar error si el campo no es requerido en este tipo
+                if (!oFieldCfg || !oFieldCfg.required) {
+                    var oCtrl = this.byId(oField.controlId);
+                    if (oCtrl && typeof oCtrl.setValueState === "function") {
+                        oCtrl.setValueState(sap.ui.core.ValueState.None);
+                    }
+                    return;
+                }
+
+                var oControl = this.byId(oField.controlId);
+                if (!oControl) {
+                    console.warn("Control no encontrado:", oField.controlId);
+                    return;
+                }
+
+                var bEmpty = this._isControlEmpty(oControl);
+
+                if (bEmpty) {
+                    bValid = false;
+                    aEmptyFields.push(oField.label);
+                    if (typeof oControl.setValueState === "function") {
+                        oControl.setValueState(sap.ui.core.ValueState.Error);
+                        oControl.setValueStateText("El campo \"" + oField.label + "\" es obligatorio.");
+                    }
+                } else {
+                    if (typeof oControl.setValueState === "function") {
+                        oControl.setValueState(sap.ui.core.ValueState.None);
+                        oControl.setValueStateText("");
+                    }
+                }
+            }.bind(this));
+
+            // ── Mensaje consolidado ────────────────────────────────────────────────
+            if (!bValid) {
+                sap.m.MessageBox.error(
+                    "Los siguientes campos son obligatorios y están vacíos:\n\n• " +
+                    aEmptyFields.join("\n• "),
+                    {
+                        title      : "Campos obligatorios incompletos",
+                        styleClass : "sapUiSizeCompact",
+                        actions    : [sap.m.MessageBox.Action.CLOSE]
+                    }
+                );
+            }
+
+            return bValid;
+        },
+
+        /*onCustomerInput: function (oEvent) {
+            var oCombo = oEvent.getSource();
+            var sValue = (oEvent.getParameter("value") || "").trim();
+
+            clearTimeout(this._iCustomerTimer);
+
+            this._iCustomerTimer = setTimeout(function () {
+                var oBinding = oCombo.getBinding("items");
+
+                if (sValue.length < 2) {
+                oBinding.filter([]);
+                oBinding.suspend();
+                return;
+                }
+
+                oBinding.resume();
+                oBinding.filter([
+                new Filter({
+                    filters: [
+                    new Filter("CustomerName", FilterOperator.Contains, sValue),
+                    new Filter("Customer", FilterOperator.Contains, sValue)
+                    ],
+                    and: false
+                })
+                ]);
+
+                // Abrir la lista cuando lleguen los datos
+                oBinding.attachEventOnce("dataReceived", function () {
+                oCombo.open();
+                });
+            }.bind(this), 300);
+        },*/
+
+        _onCustomerType: function (oCombo, sValue) {
+            clearTimeout(this._iCustomerTimer);
+
+            this._iCustomerTimer = setTimeout(function () {
+                var oBinding = oCombo.getBinding("items");
+
+                if (sValue.length < 2) {
+                oBinding.filter([]);
+                oBinding.suspend();
+                return;
+                }
+
+                oBinding.resume();
+                oBinding.filter([
+                new Filter({
+                    filters: [
+                    new Filter("CustomerName", FilterOperator.Contains, sValue),
+                    new Filter("Customer", FilterOperator.Contains, sValue)
+                    ],
+                    and: false
+                })
+                ]);
+
+                oBinding.attachEventOnce("dataReceived", function () {
+                oCombo.open();
+                });
+            }, 300);
+        },
+
+        _onMaterialType: function (oCombo, sValue) {
+            clearTimeout(this._iMaterialTimer);
+
+            this._iMaterialTimer = setTimeout(function () {
+                var oBinding = oCombo.getBinding("items");
+
+                if (sValue.length < 2) {
+                oBinding.filter([]);
+                oBinding.suspend();
+                return;
+                }
+
+                oBinding.resume();
+                oBinding.filter([
+                new Filter({
+                    filters: [
+                    new Filter("MaterialName", FilterOperator.Contains, sValue),
+                    new Filter("Material", FilterOperator.Contains, sValue)
+                    ],
+                    and: false
+                })
+                ]);
+
+                oBinding.attachEventOnce("dataReceived", function () {
+                oCombo.open();
+                });
+            }, 300);
+        },
+
+        _onMaterialGType: function (oCombo, sValue) {
+            clearTimeout(this._iMaterialTimer);
+
+            this._iMaterialTimer = setTimeout(function () {
+                var oBinding = oCombo.getBinding("items");
+
+                if (sValue.length < 2) {
+                oBinding.filter([]);
+                oBinding.suspend();
+                return;
+                }
+
+                oBinding.resume();
+                oBinding.filter([
+                new Filter({
+                    filters: [
+                    new Filter("MaterialGroupName", FilterOperator.Contains, sValue),
+                    new Filter("MaterialGroup", FilterOperator.Contains, sValue)
+                    ],
+                    and: false
+                })
+                ]);
+
+                oBinding.attachEventOnce("dataReceived", function () {
+                oCombo.open();
+                });
+            }, 300);
+        },
+
+// ── Helper: detecta si un control está vacío ──────────────────────────────
+    _isControlEmpty: function (oControl) {
+        var sType = oControl.getMetadata().getName();
+
+        switch (sType) {
+            case "sap.m.MultiInput":
+                return oControl.getTokens().length === 0;
+
+            case "sap.m.MultiComboBox":
+                return oControl.getSelectedKeys().length === 0;
+
+            case "sap.m.ComboBox":
+            case "sap.m.Select":
+                var sKey = oControl.getSelectedKey();
+                return !sKey || sKey.trim() === "";
+
+            case "sap.m.DatePicker":
+                var sDate = oControl.getValue();
+                return !sDate || sDate.trim() === "";
+
+            case "sap.m.Input":
+                var sVal = oControl.getValue();
+                return !sVal || sVal.trim() === "";
+
+            default:
+                console.warn("Tipo de control no reconocido:", sType);
+                return false;
         }
+    }
 
     });
 });
